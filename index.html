@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Аудандық жоспарлау — квиз</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#127fa0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sky:light-dark(#127fa0,#0f4f66);--sky2:light-dark(#2aa5c4,#16677f);
+  --grass:light-dark(#7cc95a,#2f6a33);--grass2:light-dark(#5aa83f,#24552a);
+  --sand:light-dark(#ffe3a1,#c9a24f);--sun:#ffc531;--sunD:#e0a100;
+  --ink:light-dark(#1d2b36,#f2f5f7);--card:light-dark(#ffffff,#1b2630);--soft:light-dark(#eef7fa,#22313d);
+  --line:light-dark(#d5e3ea,#33475a);--muted:light-dark(#5b6f7c,#a9bac6);
+  --ok:#2bb24c;--okD:light-dark(#1d8a37,#6fdc8a);--okSoft:light-dark(#dcf6e2,#173a22);
+  --bad:#ff5a4e;--badD:light-dark(#d63a2f,#ff8f86);--badSoft:light-dark(#ffe3e0,#40201d);
+  --blue:#2f7cf6;--blueD:#1e5fcc;--berry:#ff7a45;
+  --gold:#ffc531;--silver:#c5d0d8;--bronze:#e39a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grass);color:var(--ink);font:16px/1.5 Rubik,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:900}
+button,input{font:inherit}
+button{cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.chunky{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:16px;font-weight:800;font-size:17px;background:var(--sun);color:#3a2600;box-shadow:0 5px 0 var(--sunD);transition:transform .08s,box-shadow .08s}
+.chunky:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sunD)}
+.chunky.blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--blueD)}
+.chunky.white{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.chunky:disabled{opacity:.45;cursor:default;transform:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+button.chip{min-height:36px}
+
+.sky{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden;color:#fff}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;max-width:1100px;margin:0 auto;position:relative;z-index:2;flex-wrap:wrap}
+.logo{font-weight:900;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--sun);display:grid;place-items:center;color:#3a2600;font-style:normal;box-shadow:0 3px 0 var(--sunD)}
+.hero{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:18px 18px 150px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(28px,4.4vw,50px);text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero h1 span{color:var(--sun)}
+.hero .lead{font-size:17px;margin:12px 0 20px;max-width:32em;color:#f3fcff}
+.join{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.join>label{font-weight:800;display:block;margin-bottom:8px}
+.join .row{display:flex;gap:10px;flex-wrap:wrap}
+.join .row input{flex:1 1 200px;min-height:52px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:600;background:var(--soft);color:var(--ink)}
+.join .row input:focus{border-color:var(--blue)}
+.err{color:var(--badD);font-weight:700;min-height:1.3em;margin-top:6px;font-size:14px}
+.join .sub{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.join .sub label{display:flex;gap:6px;align-items:center;font-weight:600}
+.join .sub input{width:18px;height:18px;accent-color:var(--blue)}
+.linkbtn{color:var(--blue);font-weight:700;text-decoration:underline;padding:6px 0;min-height:36px}
+.sun{position:absolute;right:8%;top:60px;width:130px;height:130px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px rgba(255,197,49,.25),0 0 0 40px rgba(255,197,49,.12);z-index:1}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;z-index:1}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:120px;height:34px;left:56%;top:150px}.c1::before{width:54px;height:54px;left:18px;top:-26px}.c1::after{width:40px;height:40px;left:60px;top:-16px}
+.c2{width:90px;height:26px;right:26%;top:40px;opacity:.7}.c2::before{width:40px;height:40px;left:14px;top:-20px}.c2::after{width:30px;height:30px;left:46px;top:-12px}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:170px;z-index:1}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:130px}.hero-art{display:none}.sun{width:80px;height:80px;top:70px;right:6%}.c1{display:none}}
+.bigstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.bigstats .chip{font-size:15px}
+
+.mapsec{background:var(--grass);padding:10px 0 40px}
+.sec-title{color:#fff;margin-bottom:8px}
+.sec-title h2{font-size:clamp(26px,3.4vw,38px);text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.sec-title p{margin:4px 0 0;color:#f2fbec}
+#map{position:relative;width:100%}
+#map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;transform:translate(-50%,-38px);display:flex;flex-direction:column;align-items:center;width:132px;text-align:center}
+.disc{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:26px;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.22),inset 0 0 0 6px var(--c,#2f7cf6);transition:transform .12s}
+.node:hover .disc{transform:translateY(-3px) scale(1.05)}
+.node:active .disc{transform:translateY(3px)}
+.node .nm{margin-top:10px;font-weight:800;font-size:14px;background:rgba(0,0,0,.32);color:#fff;border-radius:10px;padding:3px 9px;line-height:1.25}
+.node .nm small{display:block;font-weight:500;font-size:12px}
+.stars{display:flex;gap:2px;margin-top:4px}
+.stars svg{width:20px;height:20px}
+.node.boss{transform:translate(-50%,-48px)}
+.node.boss .disc{width:96px;height:96px;background:var(--sun);color:#3a2600;box-shadow:0 7px 0 var(--sunD),inset 0 0 0 6px #fff}
+.node.marathon .disc{background:var(--berry);color:#fff;box-shadow:0 6px 0 #c9542a,inset 0 0 0 6px #fff}
+
+.boardsec{background:var(--grass2);padding:40px 0 50px}
+.board{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.board-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.board-head h2{font-size:clamp(24px,3vw,34px)}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stats .chip{background:var(--soft);box-shadow:none}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:8px 0 18px}
+.pod{text-align:center}
+.pod .medal{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:#3a2600;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.pod .nm{font-weight:800;overflow-wrap:anywhere}
+.pod .pc{font-weight:900;font-size:clamp(20px,3vw,28px)}
+.pod .block{border-radius:14px 14px 6px 6px;margin-top:8px}
+.p1{order:2}.p2{order:1}.p3{order:3}
+.p1 .medal,.p1 .block{background:var(--gold)}.p2 .medal,.p2 .block{background:var(--silver)}.p3 .medal,.p3 .block{background:var(--bronze)}
+.p1 .block{height:90px}.p2 .block{height:64px}.p3 .block{height:44px}
+.pod.empty{opacity:.45}
+.pod .muted{font-size:13px}
+.muted{color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.rrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 14px}
+.rrow.me{outline:3px solid var(--blue)}
+.rrow .rk{font-weight:900;font-size:18px;text-align:center}
+.rrow .who b{display:block;overflow-wrap:anywhere}
+.rrow .who small{color:var(--muted)}
+.rrow .pc{font-weight:900;font-size:20px}
+.pass{font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;color:#fff}
+.pass.y{background:var(--okD)}.pass.n{background:var(--badD)}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+@media(max-width:560px){.rrow{grid-template-columns:34px minmax(0,1fr) auto}.rrow .pass{grid-column:2/4;justify-self:start}}
+footer{background:var(--grass2);color:#eef8e8;text-align:center;font-size:14px;padding:0 18px 30px}
+
+#vQuiz,#vResult{min-height:100vh;background:linear-gradient(var(--sky),var(--sky2))}
+.hud{max-width:860px;margin:0 auto;padding:14px 18px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hud .grp{display:flex;gap:8px;flex-wrap:wrap}
+.streak.hot{background:var(--berry);color:#fff}
+.tiles{max-width:860px;margin:12px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:4px}
+.tiles i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.4)}
+.tiles i.now{background:#fff;box-shadow:0 0 0 2px var(--sun)}
+.tiles i.ok{background:var(--ok)}.tiles i.no{background:var(--bad)}
+.stage{max-width:860px;margin:0 auto;padding:16px 18px 50px}
+.qcard{background:var(--card);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 0 rgba(0,0,0,.18);position:relative}
+.qtag{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--muted);margin-bottom:12px}
+.qtext{font-size:clamp(20px,2.6vw,26px);font-weight:800;line-height:1.3;margin:0 0 20px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:600;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.opt:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt .k{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okSoft);box-shadow:0 4px 0 var(--ok)}.opt.right .k{background:var(--ok)}
+.opt.wrong{background:var(--badSoft);box-shadow:0 4px 0 var(--bad)}.opt.wrong .k{background:var(--bad)}
+.opt.dim{opacity:.45}
+.pop{animation:pop .35s}.shake{animation:shake .4s}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.explain{margin-top:16px;border-radius:18px;padding:14px 16px;background:var(--okSoft);animation:rise .3s}
+.explain.no{background:var(--badSoft)}
+.explain h3{font-size:19px;margin-bottom:6px;color:var(--okD)}
+.explain.no h3{color:var(--badD)}
+.explain p{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.float{position:absolute;right:24px;top:18px;font-weight:900;font-size:26px;color:var(--ok);animation:fly .9s forwards;pointer-events:none}
+@keyframes fly{to{opacity:0;transform:translateY(-40px)}}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hint{color:#fff;font-size:13px;margin-top:16px;text-align:center}
+
+#vResult{padding-bottom:40px}
+.rcard{max-width:760px;margin:30px auto 0;background:var(--card);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18);position:relative;z-index:2}
+.bigstars{display:flex;justify-content:center;gap:10px;margin-bottom:8px}
+.bigstars svg{width:clamp(56px,10vw,80px);height:auto}
+.bigstars svg:nth-child(2){transform:translateY(-14px)}
+.rcard h2{font-size:clamp(28px,4.4vw,44px)}
+.rank-title{display:inline-block;margin:10px 0 4px;background:var(--soft);border-radius:999px;padding:6px 16px;font-weight:800}
+.rnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.rnums div{background:var(--soft);border-radius:16px;padding:12px 6px}
+.rnums b{display:block;font-size:clamp(22px,3.6vw,30px);font-weight:900}
+.rnums span{font-size:13px;color:var(--muted)}
+.rmsg{color:var(--muted);margin:0 0 16px}
+.rbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mwrap{max-width:760px;margin:22px auto 0;padding:0 18px;position:relative;z-index:2}
+.mwrap h3{color:#fff;font-size:24px;margin:10px 0 12px;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.mitem{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.mitem .q{font-weight:800;margin:4px 0 10px}
+.mitem .y{color:var(--badD);font-weight:700}.mitem .c{color:var(--okD);font-weight:700}
+.mitem .ex{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 12px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%}
+
+#vAll{background:var(--grass2);min-height:100vh;padding:24px 0 40px}
+.allcard{background:var(--card);border-radius:24px;padding:20px}
+.all-item{padding:14px 0;border-bottom:2px dashed var(--line)}
+.all-item .o{padding:2px 0;color:var(--muted)}.all-item .o.c{color:var(--okD);font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.hudbar{max-width:860px;margin:12px auto 0;padding:0 18px}.hudbar .bar{background:rgba(255,255,255,.35)}.hudbar i{background:var(--sun);transition:width .25s}
+.join .go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
+.trow{background:var(--soft);border-radius:14px;padding:10px 14px}
+.trow div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-bottom:6px}
+.trow .bar{background:var(--line)}
+.trow div:first-child span:last-child{white-space:nowrap}
+.node .nm{background:rgba(0,0,0,.62)}
+@media(max-width:820px){.c2{display:none}}
+.explain .ans{font-weight:800;margin-bottom:6px}
+@media(max-width:640px){
+  .hero{padding-top:4px;padding-bottom:110px}.join .go{grid-template-columns:1fr}
+  .hint{display:none}.stage{padding:12px 12px 110px}.hud{padding:10px 12px 0}.hudbar,.tiles{padding:0 12px}
+  .hud .chip{font-size:14px;padding:5px 11px}.qtext{margin-bottom:14px}
+  .qnav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -3px 14px rgba(0,0,0,.18);z-index:4;flex-wrap:nowrap}
+  .qnav #qNext{flex:1}.qnav .chunky{padding:12px 18px}
+  .pop,.shake{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="vStart">
+  <div class="sky">
+    <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    <div class="topbar">
+      <div class="logo"><i>Қ</i> Қала жоспарлаушы</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip" id="xpChip">0 XP</span>
+        <button class="chip" id="soundBtn" type="button" aria-pressed="false">Дыбыс: өшірулі</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Аудандық және стратегиялық жоспарлау: <span>квиз</span></h1>
+        <p class="lead">150 сұрақ, әр жауаптың астында түсіндірмесі бар.</p>
+        <form class="join" id="startForm">
+          <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px"><span>Меңгерілген сұрақтар</span><span id="doneN"></span></div>
+          <div class="bar"><i id="doneBar"></i></div>
+          <div class="go">
+            <button class="chunky" type="submit">Жаттығу: 15 сұрақ ▶</button>
+            <button class="chunky blue" type="button" id="examBtn">Емтихан: 25 сұрақ</button>
+          </div>
+          <div class="err" id="nameErr" role="status"></div>
+          <div class="sub">
+            <label><input type="checkbox" id="shuffle" checked> Араластыру</label>
+            <button type="button" class="linkbtn" id="mistBtn">Қателерімді қайталау (<span id="mistN">0</span>)</button>
+            <button type="button" class="linkbtn" id="showAll">Барлық жауаптар</button>
+          </div>
+        </form>
+      </div>
+      <div class="hero-art"></div>
+    </div>
+    <svg class="hills" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 110C150 40 300 50 420 95S700 150 820 80 1080 30 1200 80V170H0Z" fill="var(--grass2)"/>
+      <path d="M0 140C200 90 330 110 520 130S860 100 1000 120 1150 110 1200 115V170H0Z" fill="var(--grass)"/>
+    </svg>
+    <svg style="position:absolute;right:8%;bottom:52px;width:150px;z-index:1" viewBox="0 0 150 70" aria-hidden="true">
+      <path d="M4 70V34H30V70ZM36 70V14H58V70ZM64 70V42H92V70ZM98 70V24H120V70ZM126 70V46H146V70Z" fill="#fff"/>
+      <path d="M36 14L47 4L58 14ZM64 42L78 32L92 42Z" fill="#ff7a45"/>
+      <path d="M10 42h5M20 42h5M10 52h5M20 52h5M42 24h4M50 24h4M42 34h4M50 34h4M42 44h4M50 44h4M70 50h5M81 50h5M103 34h4M111 34h4M103 44h4M111 44h4M103 54h4M111 54h4M131 54h4M138 54h4" stroke="#2f7cf6" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <section class="mapsec">
+    <div class="wrap">
+      <div class="sec-title"><h2>Деңгейлер картасы</h2><p>Кез келген тақырыпты таңда. Жұлдыздар: 50% — 1, 70% — 2, 90% — 3.</p></div>
+      <div id="map"></div>
+    </div>
+  </section>
+
+  <section class="boardsec">
+    <div class="wrap">
+      <div class="board">
+        <div class="board-head"><h2>Менің прогресім</h2><div class="stats" id="stats"></div></div>
+        <div class="rows" id="boardRows"></div>
+        <p class="note">Сұраққа дұрыс жауап берсең — меңгерілді, қателессең — қайта «Жаттығуға» түседі. Прогресс осы телефонның браузерінде ғана сақталады.</p>
+        <p><button type="button" class="linkbtn" id="resetBtn">Прогресті тазалау</button></p>
+      </div>
+    </div>
+  </section>
+  <footer>150 сұрақ. Жауаптар мен түсіндірмелерді Claude дайындады, мұғалімнің ресми кілті емес.</footer>
+</div>
+
+<div id="vQuiz" class="hidden">
+  <div class="hud">
+    <div class="grp"><span class="chip" id="hLevel"></span><span class="chip" id="hCount"></span></div>
+    <div class="grp"><span class="chip streak" id="hStreak">Серия 0</span><span class="chip" id="hScore">0 ұпай</span></div>
+  </div>
+  <div class="hudbar"><div class="bar"><i id="runBar"></i></div></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="stage">
+    <div class="qcard" id="qcard">
+      <span class="qtag" id="qTag"></span>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div id="qExplain"></div>
+      <div class="qnav">
+        <button class="chunky white" id="qQuit" type="button">Шығу</button>
+        <button class="chunky blue" id="qNext" type="button" disabled>Келесі ▶</button>
+      </div>
+    </div>
+    <p class="hint">1–4 немесе A–D — жауап беру · Enter — келесі сұрақ</p>
+  </div>
+</div>
+
+<div id="vResult" class="hidden">
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <div class="rcard">
+      <div class="bigstars" id="bigStars"></div>
+      <h2 id="resTitle"></h2>
+      <div class="rank-title" id="resRank"></div>
+      <div class="rnums">
+        <div><b id="rPct"></b><span>нәтиже</span></div>
+        <div><b id="rPts"></b><span>ұпай</span></div>
+        <div><b id="rStreak"></b><span>ең ұзын серия</span></div>
+      </div>
+      <p class="rmsg" id="resSub"></p>
+      <div class="rbtns">
+        <button class="chunky" id="resRetry" type="button">Қателерді қайта ойнау</button>
+        <button class="chunky white" id="resHome" type="button">Картаға оралу</button>
+      </div>
+    </div>
+  </div>
+  <div class="mwrap"><h3 id="mHead"></h3><div id="mList"></div></div>
+</div>
+
+<div id="vAll" class="hidden">
+  <div class="wrap">
+    <div class="allcard">
+      <div class="board-head"><h2>Барлық 150 сұрақ</h2><button class="chunky white" id="allBack" type="button">◀ Артқа</button></div>
+      <div id="allList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const QUESTIONS = [{"q":"Мектеп, аурухана, театр және стадион қай инфрақұрылымға жатады?","o":["Инженерлік","Әлеуметтік","Өндірістік","Көліктік"],"t":"Қала және урбандалу","a":1,"e":"Мектеп, аурухана, театр, стадион адамдарға тікелей қызмет көрсетеді, сондықтан бұл — әлеуметтік инфрақұрылым. Инженерлік — су, жарық, жылу, кәріз; көліктік — жол, вокзал, әуежай.","n":1},{"q":"«Экономиканы әртараптандыру» ұлттық бағдарын өңірде нақты іске асыратын шара қайсы?","o":["Жергілікті органдардың штат санын көбейту","Шикізаттың бір түрін экспорттауды ұлғайту","Облыстың әкімшілік шекарасын қайта қарау","Индустриялық аймақ пен кластерлерді дамыту"],"t":"Экономика және инвестиция","a":3,"e":"Әртараптандыру — экономиканы бір салаға (шикізатқа) тәуелді етпей, жаңа салаларды дамыту. Индустриялық аймақ пен кластер дәл осыны жасайды. Шикізат экспортын ұлғайту — керісінше әрекет.","n":2},{"q":"Экономикалық белсенді халық 500 мың адам, жұмыссыздар саны 25 мың адам. Жұмыссыздық деңгейі қанша?","o":["5 %","2 %","20 %","25 %"],"t":"Есептер","a":0,"e":"Жұмыссыздық деңгейі = жұмыссыздар ÷ экономикалық белсенді халық × 100 %. 25 ÷ 500 × 100 = 5 %.","n":3},{"q":"Стратегия сапалы жазылғанымен, жауапты органдар мен үйлестіру тетігі белгіленбеген. Қай тетік жетіспейді?","o":["Демографиялық болжам жасау","Институционалдық қамтамасыз ету","Кеңістіктік деректерді модельдеу","Стратегияны аналитикалық негіздеу"],"t":"Жоспарлау негіздері","a":1,"e":"Кім жауапты және органдар өзара қалай үйлеседі деген сұрақ — институционалдық қамтамасыз ету. Кілт сөздер: «жауапты органдар», «үйлестіру тетігі».","n":4},{"q":"Өзара тығыз экономикалық, еңбек және инфрақұрылымдық байланыспен біріккен қалалар мен елді мекендер шоғыры қалай аталады?","o":["Экономикалық аудан","Агломерация","Моноқала","Индустриялық аймақ"],"t":"Қала және урбандалу","a":1,"e":"Агломерация — ірі қала мен оның айналасындағы, күнделікті еңбек, экономика және көлік байланысымен біріккен елді мекендер шоғыры. Моноқала — бір кәсіпорынға тәуелді қала, бұл басқа ұғым.","n":5},{"q":"Мемлекеттік жоспарлау жүйесінде ұзақ мерзімді кезең әдетте қанша уақытты қамтиды?","o":["Бір жылдан үш жылға дейін","Бір жылға дейін","Бес жылдан астам","Үш жылдан бес жылға дейін"],"t":"Жоспарлау негіздері","a":2,"e":"Мерзімдері: қысқа — 1 жылға дейін, орта — 1 жылдан 5 жылға дейін, ұзақ — 5 жылдан астам.","n":6},{"q":"Өзен бойындағы су қорғау аймағын GIS-те белгілеу үшін қай талдау қолданылады?","o":["Буферлік талдау","Оверлей талдауы","Желілік талдау","Тығыздық талдауы"],"t":"GIS және карталар","a":0,"e":"Буфер — нысанның айналасына берілген қашықтықта аймақ салу. Өзеннен белгілі метр сайын су қорғау аймағын белгілеу — буфердің классикалық мысалы. Оверлей қабаттарды беттестіреді, желілік талдау маршрутты есептейді.","n":7},{"q":"Стратегиялық жоспарлаудың циклдік процесс екенін қай тұжырым дұрыс түсіндіреді?","o":["Жоспардың мақсаттары жыл сайын жаңасымен алмастырылады","Бекітілген жоспар мерзімі біткенше өзгеріссіз қалады","Кезеңдер бір-біріне тәуелсіз, қатар жүргізіледі","Бағалау нәтижесі жоспарды түзетуге негіз болады"],"t":"Жоспарлау негіздері","a":3,"e":"Цикл: талдау → мақсат → іске асыру → мониторинг → бағалау → түзету, сосын қайта басынан. Бағалау нәтижесі жоспарды түзетуге қайтып келетіндіктен процесс циклдік.","n":8},{"q":"Үлкен деректерді (Big Data) сипаттайтын негізгі белгілер қайсы?","o":["Түсі, пішіні, масштабы","Құны, авторы, шығарылған жері","Көлемі, жылдамдығы, алуандығы","Атауы, күні, беттер саны"],"t":"Цифрлық технология","a":2,"e":"Big Data-ның «3V» белгісі: Volume — көлем, Velocity — жылдамдық, Variety — алуандық.","n":9},{"q":"Инвесторға дайын инфрақұрылым, салықтық және кедендік жеңілдік ұсынатын аумақ қайсы?","o":["Қоғамдық-іскерлік аймақ","Ерекше қорғалатын табиғи аумақ","Санитарлық-қорғау аймағы","Арнайы экономикалық аймақ"],"t":"Экономика және инвестиция","a":3,"e":"Арнайы экономикалық аймақ (АЭА) инвесторға дайын инфрақұрылым, салық және кеден жеңілдігін береді. «Кедендік жеңілдік» деген сөз бірден АЭА-ны білдіреді.","n":10},{"q":"Нәтижеге бағдарланған бюджеттеудің мәні неде?","o":["Шығын нысаналы көрсеткішке жетумен байланыстырылады","Қаражат өткен жылғы шығын көлеміне қарай бөлінеді","Қаржы өңірлерге халық санына қарай тең таратылады","Шығынның уақтылы игерілуі басты өлшем ретінде алынады"],"t":"Экономика және инвестиция","a":0,"e":"Нәтижеге бағдарланған бюджеттеуде «қанша жұмсалды» емес, «не өзгерді» маңызды: әр шығын нысаналы көрсеткішке байланады. Ақшаны уақтылы игеру — ескі тәсілдің өлшемі.","n":11},{"q":"Аудандардағы халықтың абсолютті санын хороплет картамен бояу неге қате қорытындыға әкелуі мүмкін?","o":["Бояу тәсілі растрлық деректерге арналған, векторға жарамайды","Халық санының кеңістіктік байланысы болмайды","Хороплет картада сызықтық нысандар ғана бейнеленеді","Аудан көлемі ескерілмейді, тығыздықты көрсету дұрысырақ"],"t":"GIS және карталар","a":3,"e":"Хороплет картада үлкен аудан халқы сирек болса да көзге басым түседі. Сондықтан абсолютті сан емес, салыстырмалы шама — тығыздық (адам/км²) — боялады.","n":12},{"q":"Өңірде инфляция мен несие мөлшерлемесінің өсуі инвестицияны тежеп отыр. PEST және SWOT тұрғысынан бұл қалай жіктеледі?","o":["Экономикалық фактор, қатер","Экономикалық фактор, әлсіз тұс","Әлеуметтік фактор, қатер","Саяси фактор, мүмкіндік"],"t":"Талдау әдістері","a":0,"e":"Инфляция мен несие мөлшерлемесі — экономикалық фактор (PEST-тегі E). Ол сырттан келіп, дамуды тежейді, демек SWOT бойынша — қатер (T). Әлсіз тұс ішкі фактор болар еді.","n":13},{"q":"Кеңістіктік жоспарлау ең алдымен қандай сұраққа жауап береді?","o":["Қайда орналастыру керек?","Қашан есеп беру қажет?","Кім жауап беруге тиіс?","Қанша табыс түсіру керек?"],"t":"Жоспарлау негіздері","a":0,"e":"Кеңістік — орын туралы. Сондықтан кеңістіктік жоспарлаудың бірінші сұрағы — «Қайда?».","n":14},{"q":"Өңірлер арасындағы табыс теңсіздігін өлшеу үшін Джини коэффициенті 0-ге жақындаса, бұл нені білдіреді?","o":["Өңірлердің халық саны теңескен","Табыс өңірлер арасында теңірек бөлінген","Өңірлердің орташа табысы төмендеген","Табыс бір өңірде шоғырланған"],"t":"Талдау әдістері","a":1,"e":"Джини коэффициенті: 0 — толық теңдік, 1 — толық теңсіздік. 0-ге жақындаса, табыс теңірек бөлінген.","n":15},{"q":"Қай тұжырым стратегиялық мақсатқа қойылатын «өлшенетін әрі мерзімді» талабына толық сай келеді?","o":["Өнеркәсіп үлесін 25 %-ға жеткізуге барынша ұмтылу","Алдағы жылдары өңдеу өнеркәсібін айтарлықтай жақсарту","2030 жылға дейін өңдеу өнеркәсібінің үлесін 25 %-ға жеткізу","Өңірдегі барлық кәсіпорынның жұмысын жан-жақты қолдау"],"t":"Мониторинг және индикатор","a":2,"e":"Өлшенетін — нақты сан (25 %), мерзімді — нақты жыл (2030). Екеуі де бар жалғыз нұсқа осы. «25 %-ға ұмтылу» дегенде мерзім жоқ.","n":16},{"q":"Ауылға кең жолақты интернет тартылды, бірақ тұрғындар электрондық қызметті аз пайдаланады. Келесі басым шара қайсы?","o":["Халықтың цифрлық сауаттылығын арттыру","Байланыс мұнараларын басқа ауылға көшіру","Интернет жылдамдығын одан әрі көтеру","Электрондық қызмет санын қысқарту"],"t":"Цифрлық технология","a":0,"e":"Интернет бар, бірақ адамдар қолдана алмайды: мәселе техникада емес, дағдыда. Сондықтан келесі қадам — цифрлық сауаттылық.","n":17},{"q":"Айналымдық экономиканың дәстүрлі сызықтық модельден басты айырмасы неде?","o":["Өндіріс тек импорттық шикізатқа негізделеді","Өнім бір рет пайдаланылып, полигонға шығарылады","Материал қайта өңделіп, өндіріске қайтарылады","Тауар айналымы ақшасыз айырбаспен жүреді"],"t":"Тұрақты даму","a":2,"e":"Сызықтық модель: «ал — жаса — таста». Айналымдық модель: қалдық қайта өңделіп, өндіріске қайтады. Полигонға шығару — сызықтық модельдің белгісі.","n":18},{"q":"SWOT-талдауда қай факторлар аумақтың сыртқы ортасынан туындайды?","o":["Күшті және әлсіз тұстар","Күшті тұстар мен мүмкіндіктер","Әлсіз тұстар мен қатерлер","Мүмкіндіктер мен қатерлер"],"t":"Талдау әдістері","a":3,"e":"SWOT: S мен W (күшті, әлсіз) — ішкі орта, O мен T (мүмкіндік, қатер) — сыртқы орта.","n":19},{"q":"Дамуды нысаналы көрсеткіштер арқылы бағдарлайтын жоспарлау құралы қалай аталады?","o":["Мақсатты бағдарламалау","Индикативтік жоспарлау","Ғылыми болжамдау","Аумақты нормалау"],"t":"Жоспарлау негіздері","a":1,"e":"Индикативтік жоспарлау «индикатор» сөзінен шыққан: көрсеткіштер арқылы бағыт береді, бірақ бұйырмайды.","n":20},{"q":"Көрсеткіштердің уақыт бойынша өсу, тұрақтану немесе құлдырау үрдісін қай талдау анықтайды?","o":["Динамикалық","Құрылымдық","Рейтингтік","Салыстырмалы"],"t":"Талдау әдістері","a":0,"e":"Уақыт бойынша өзгеріс — динамика. Құрылымдық талдау құрамды, рейтингтік орынды, салыстырмалы өңірлерді бір-бірімен салыстырады.","n":21},{"q":"Аумақтың белгілі бір мерзім өткендегі қалаулы жай-күйін бейнелейтін тұжырым қалай аталады?","o":["Миссия","Пайым","Міндет","Индикатор"],"t":"Жоспарлау негіздері","a":1,"e":"Пайым — болашақтағы қалаулы бейне («қандай боламыз?»). Миссия — арналым («не үшін бармыз?»). Екеуін шатастырма.","n":22},{"q":"Өңірлік стратегияларды салыстырмалы талдаудың негізгі пайдасы неде?","o":["Тиімді тәжірибені анықтап, бейімделу мүмкіндігін бағалау","Барлық өңірге ортақ бір стратегия мәтінін бекіту","Өңірлердің арасындағы шекараны қайта анықтау","Артта қалған өңірді қолдаудан бас тартуды негіздеу"],"t":"Талдау әдістері","a":0,"e":"Салыстырудың мақсаты — біреудің тиімді тәжірибесін тауып, оны өзіңе бейімдеуге бола ма, соны бағалау. Көшіріп алу да, ортақ мәтін бекіту де емес.","n":23},{"q":"Құрылысқа қолайлы жерді жер бедері, шектеулер және инфрақұрылым қабаттарын біріктіру арқылы табу қай әдіске жатады?","o":["Оверлей талдауына","Рейтингтік талдауға","Динамикалық талдауға","Буферлік талдауға"],"t":"GIS және карталар","a":0,"e":"Оверлей — бірнеше қабатты (жер бедері, шектеу, инфрақұрылым) бірінің үстіне бірін салып, сәйкес жерді табу. Кілт сөз: «қабаттарды біріктіру».","n":24},{"q":"Кластерлік даму теориясын және «ұлттық бәсекелік артықшылық» ромбын ұсынған ғалым кім?","o":["Филип Котлер","Василий Леонтьев","Майкл Портер","Джон Кейнс"],"t":"Теориялар мен ғалымдар","a":2,"e":"Майкл Портер — кластер теориясы мен «бәсекелік артықшылық ромбының» авторы. Котлер — маркетинг, Леонтьев — «шығын–шығарылым» моделі, Кейнс — макроэкономика.","n":25},{"q":"Жоспарлауда жасанды интеллект пен адам сарапшының дұрыс арақатынасы қандай?","o":["Технология деректі жинайды, ал талдауға араласпайды","Технология шешімді қолдайды, ал сарапшы сын тұрғысынан бағалайды","Технология шешімді қабылдайды, ал сарапшы оны ресми рәсімдейді","Сарапшы шешімді қабылдайды, ал технология оны жариялайды"],"t":"Цифрлық технология","a":1,"e":"ЖИ — көмекші құрал: шешімді қолдайды. Соңғы бағалау мен жауапкершілік адам сарапшыда қалады.","n":26},{"q":"Экономикасы бір немесе бірнеше ірі кәсіпорынға тәуелді қала қалай аталады?","o":["Серік қала","Мегаполис","Тірек қала","Моноқала"],"t":"Қала және урбандалу","a":3,"e":"«Моно» — бір. Моноқала экономикасы бір немесе бірнеше ірі кәсіпорынға тәуелді. Серік қала — ірі қаланың маңындағы қала.","n":27},{"q":"Аймақтық және стратегиялық жоспарлаудың басты мақсаты қайсы?","o":["Орнықты даму және өңірлік теңсіздікті азайту","Халықты ірі қалаларға шоғырландыруды жеделдету","Өңірлердің мамандануын бірдей үлгіге келтіру","Өңірлердің экономикалық дербестігін күшейту"],"t":"Жоспарлау негіздері","a":0,"e":"Аймақтық жоспарлаудың басты мақсаты — орнықты даму және өңірлер арасындағы теңсіздікті азайту. Халықты ірі қалаға жинау теңсіздікті тек күшейтеді.","n":28},{"q":"Қол жеткізілген нәтиженің ұзақ мерзімде сақталу мүмкіндігін қай өлшем көрсетеді?","o":["Орындылық","Орнықтылық","Нәтижелілік","Тиімділік"],"t":"Мониторинг және индикатор","a":1,"e":"Орнықтылық — нәтиженің жоба аяқталғаннан кейін де ұзақ сақталуы. Тиімділік — нәтиже мен шығын қатынасы, нәтижелілік — мақсатқа жету дәрежесі.","n":29},{"q":"Геоақпараттық жүйенің (GIS) басты ерекшелігі қандай?","o":["Қаржылық операцияларды тіркеп, есеп береді","Мәтіндік құжаттарды автоматты түрде аударады","Деректі географиялық орнымен байланыстырады","Тек қағаз карталарды сақтауға арналады"],"t":"GIS және карталар","a":2,"e":"GIS-тің басты ерекшелігі — деректі картадағы нақты орнымен (координатасымен) байланыстыру.","n":30},{"q":"Аумақтық жоспарлауда төменгі деңгейдегі құжат жоғарғы деңгейдегі құжатқа қалай қатысты?","o":["Оның шешімін нақтылайды, оған қайшы келмейді","Одан тәуелсіз әзірленіп, жеке бекітіледі","Оны қаржы бөлу мәселесінде ғана ескереді","Оның шешімін жергілікті жағдайға қарай алмастырады"],"t":"Жоспарлау негіздері","a":0,"e":"Иерархия ережесі: төменгі құжат жоғарғысын нақтылайды және оған қайшы келмейді.","n":31},{"q":"Экономиканың салалық құрамы мен әртараптану деңгейін қай талдау бағалайды?","o":["Индекстік","Динамикалық","Құрылымдық","Рейтингтік"],"t":"Талдау әдістері","a":2,"e":"Салалық құрам — экономиканың құрылымы, сондықтан құрылымдық талдау. Динамикалық талдау — уақыт туралы.","n":32},{"q":"Урбандалу дегеніміз не?","o":["Қала халқы үлесінің өсуі және қалалық өмір салтының таралуы","Қала тұрғындарының ауылға жаппай қоныс аударуы және орнығуы","Қала аумағындағы жасыл желектің көлемін ұлғайту","Қаладағы өнеркәсіп орындарының шетелге көшірілуі"],"t":"Қала және урбандалу","a":0,"e":"Урбандалу екі нәрседен тұрады: қала халқы үлесінің өсуі және қалалық өмір салтының таралуы.","n":33},{"q":"Аймақтық жоспарлау деп қандай процесті атайды?","o":["Жеке кәсіпорынның күнделікті өндірістік қызметін басқару","Жер учаскелерін құқықтық тұрғыдан тіркеу және есепке алу","Мемлекеттік бюджет қаражатын салалар арасында жыл сайын бөлу","Аумақтың кешенді дамуын мақсатты түрде реттеу мен үйлестіру"],"t":"Жоспарлау негіздері","a":3,"e":"Аймақтық жоспарлау — аумақтың кешенді дамуын реттеу мен үйлестіру. Кілт сөздер: «аумақ», «кешенді». Қалғандары — менеджмент, кадастр, бюджет.","n":34},{"q":"Халық саны, білім деңгейі және кәсіби құрылым өңір әлеуетінің қай бөлігін сипаттайды?","o":["Өндірістік әлеуетті","Табиғи әлеуетті","Қаржылық әлеуетті","Еңбек әлеуетін"],"t":"Ауыл мен өңірлер","a":3,"e":"Халық саны, білімі, кәсібі — адамдар туралы дерек, яғни еңбек әлеуеті.","n":35},{"q":"Ауылдық аумақтардың демографиялық проблемасына не жатады?","o":["Сумен жабдықтаудың нашарлығы","Жастардың қалаға көші-қоны","Халықтың тым тығыз орналасуы","Аграрлық бағыттың басымдығы"],"t":"Ауыл мен өңірлер","a":1,"e":"Демография — халық туралы. Жастардың қалаға кетуі ауыл халқын азайтып, қартайтады. Сумен жабдықтау — инфрақұрылым проблемасы.","n":36},{"q":"Өңірде 1000 км² аумаққа 60 км жол келеді, нысаналы деңгей – 90 км. Аумақ 50 мың км² болса, алшақтықты жабуға қанша жол салу керек?","o":["1500 км","750 км","4500 км","3000 км"],"t":"Есептер","a":0,"e":"Алшақтық: 90 − 60 = 30 км әр 1000 км²-ге. Аумақ 50 000 км² = 50 рет 1000 км². 30 × 50 = 1500 км.","n":37},{"q":"Джон Фридманның «орталық – шеткері аймақ» моделі нені түсіндіреді?","o":["Халық санының қала дәрежесіне кері пропорционал өзгеруін","Зауыттың көлік шығыны ең аз болатын нүктеге орналасуын","Ауыл шаруашылығының қала айналасында белдеу болып орналасуын","Орталықтың шеткі аумақ ресурсын өзіне тартып, теңсіздік туғызуын"],"t":"Теориялар мен ғалымдар","a":3,"e":"Фридман моделінде орталық шеткері аймақтың ресурсын, адамын, капиталын өзіне тартады, содан теңсіздік туады. Көлік шығыны — Вебер, қала айналасындағы белдеулер — Тюнен.","n":38},{"q":"Жер бедерінің биіктігін үздіксіз бет ретінде сақтауға қай модель ең қолайлы?","o":["Растрлық цифрлық биіктік моделі","Нүктелік атрибуттар кестесі","Сызықтық жол желісінің қабаты","Полигондық әкімшілік шекаралар қабаты"],"t":"GIS және карталар","a":0,"e":"Биіктік барлық нүктеде үздіксіз өзгереді. Мұндай бет растрда, яғни цифрлық биіктік моделінде (DEM) сақталады: әр пиксельде бір биіктік мәні.","n":39},{"q":"Сыртқы жағдай өзгергенде жоспарды түзетуге мүмкіндік беретін нұсқалық (сценарийлік) тәсіл қай қағидаға тән?","o":["Кешенділік","Сабақтастық","Ұзақ мерзімділік","Икемділік"],"t":"Жоспарлау негіздері","a":3,"e":"Сценарийлер жағдай өзгергенде жоспарды тез түзетуге мүмкіндік береді. Бұл — икемділік қағидасы.","n":40},{"q":"Тұрақты дамудың үш өлшемі қайсы?","o":["Экономикалық, әлеуметтік, экологиялық","Саяси, әскери, халықаралық-құқықтық","Табиғи, техникалық, ақпараттық","Қаржылық, мәдени, демографиялық"],"t":"Тұрақты даму","a":0,"e":"Тұрақты дамудың үш тірегі: экономика, қоғам (әлеуметтік), экология.","n":41},{"q":"Талдау әдістерін кешенді қолданғанда PEST-талдаудан кейін әдетте қай әдіс жүргізіледі?","o":["Сценарийлік талдау","SWOT-талдау","Рейтингтік талдау","GAP-талдау"],"t":"Талдау әдістері","a":1,"e":"PEST сыртқы ортаны зерттейді, оның нәтижесі SWOT-тағы мүмкіндіктер мен қатерлерге кіреді. Сондықтан реті: PEST → SWOT.","n":42},{"q":"Даму әлеуеті жоғары, айналасындағы аумаққа қызмет көрсететін ірі ауыл қалай аталады?","o":["Шалғай ауыл","Тірек ауыл","Серік қала","Моноқала"],"t":"Ауыл мен өңірлер","a":1,"e":"Тірек ауыл — әлеуеті жоғары, айналасындағы ауылдарға мектеп, емхана, қызмет көрсететін ірі ауыл.","n":43},{"q":"Кеңістіктік жоспарлауда магистральды желілер мен көлік дәліздерін үйлестіру нені дамытады?","o":["Өңіраралық байланыстарды","Тарихи мұраны қорғауды","Жер салығын есептеуді","Рекреациялық аймақтарды"],"t":"Жоспарлау негіздері","a":0,"e":"Магистраль мен көлік дәліздері өңірлерді бір-бірімен қосады, яғни өңіраралық байланысты дамытады.","n":44},{"q":"Бір облыста сәтті болған туристік бағдарлама екінші облыста нәтиже бермеді. Ең дұрыс түсіндірме қайсы?","o":["Бағдарлама мерзімі екі облыста бірдей алынған","Екінші облыстың стратегиясында индикатор көп болған","Өңірдің бірегей жағдайы ескерілмей көшірілген","Салыстырмалы талдау ұзақ уақытқа созылған"],"t":"Ауыл мен өңірлер","a":2,"e":"Әр өңір өзгеше. Бағдарламаны жергілікті жағдайды ескермей көшіру нәтиже бермейді — бейімдеу керек.","n":45},{"q":"Субурбандалу процесін қай сипаттама дұрыс ашады?","o":["Халық пен қызметтің қала маңына ығысуы","Ауыл халқының астанаға біржола көшуі","Қала орталығында халықтың қайта көбеюі","Шағын қалалардың ауыл мәртебесін алуы"],"t":"Қала және урбандалу","a":0,"e":"Субурбандалу — халық пен қызметтің қала маңына (suburb) ығысуы. Орталықта халықтың қайта көбеюі — реурбандалу.","n":46},{"q":"Жергілікті қажеттіліктер мен ұсыныстардың ұлттық деңгейде ескерілуі қандай байланысқа жатады?","o":["Өңіраралық байланысқа","Төменнен жоғары байланысқа","Салааралық байланысқа","Жоғарыдан төмен байланысқа"],"t":"Жоспарлау негіздері","a":1,"e":"Ұсыныс жергілікті жерден ұлттық деңгейге көтеріледі — төменнен жоғары («bottom-up»). Керісінше бағыт — жоғарыдан төмен.","n":47},{"q":"Көрсеткіштің өңірдегі мәні 60, барлық өңір бойынша ең төменгісі 20, ең жоғарғысы 100. Минимакс әдісімен нормаланған мәні қанша?","o":["0,75","0,40","0,50","0,60"],"t":"Есептер","a":2,"e":"Минимакс: (x − min) ÷ (max − min) = (60 − 20) ÷ (100 − 20) = 40 ÷ 80 = 0,50.","n":48},{"q":"SWOT және PEST нәтижелерінің субъективтілігін қалай азайтуға болады?","o":["Мүдделі тараптарды тартып, деректерге сүйену арқылы","Матрицадағы факторлар санын барынша көбейту арқылы","Талдауды бір ғана сарапшыға толық тапсыру арқылы","Сыртқы ортаны бағалауды талдаудан алып тастау арқылы"],"t":"Талдау әдістері","a":0,"e":"Субъективтілікті көп көзқарас пен нақты дерек азайтады: мүдделі тараптарды тарту және деректерге сүйену. Бір ғана сарапшы оны күшейтеді.","n":49},{"q":"Аумақтық даму бағдарламасына ұлттық даму жоспарына қайшы келетін мақсат енгізілді. Мұнда қай талап бұзылды?","o":["Мақсаттың сандық түрде өлшенуі","Бюджет шығысының ұлттық жоспарға сәйкестігі","Құжаттардың өзара сабақтастығы","Жұртшылықтың талқылауға қатысуы"],"t":"Жоспарлау негіздері","a":2,"e":"Төменгі құжат жоғарғысына қайшы келсе, құжаттардың өзара сабақтастығы (иерархиясы) бұзылады.","n":50},{"q":"Ұлттық деңгейде елдің кеңістіктік дамуының жалпы бағытын қай құжат айқындайды?","o":["Аудандық схема","Бас схема","Бас жоспар","Құрылыс жобасы"],"t":"Жоспарлау негіздері","a":1,"e":"Бас схема — бүкіл ел аумағы. Аудандық схема — аудан аумағы. Бас жоспар — жеке елді мекен. Осы үштікті жаттап ал!","n":51},{"q":"Қала жаңа көпірдің көлік ағынына әсерін құрылысқа дейін виртуалды ортада тексермек. Қай технология ең сай келеді?","o":["Әлеуметтік желідегі сауалнама","Цифрлық егіз арқылы модельдеу","Электрондық құжат айналымы","Кадастрлық тіркеу жүйесі"],"t":"Цифрлық технология","a":1,"e":"Цифрлық егіз — нысанның виртуалды көшірмесі. Онда көпірді салмай тұрып, көлік ағынына әсерін сынап көруге болады.","n":52},{"q":"Мақсатқа қол жеткізу дәрежесін өлшейтін сандық немесе сапалық көрсеткіш қалай аталады?","o":["Сценарий","Регламент","Индикатор","Басымдық"],"t":"Мониторинг және индикатор","a":2,"e":"Индикатор — мақсатқа қаншалықты жеткенімізді өлшейтін көрсеткіш.","n":53},{"q":"Қаржы шектеулі жағдайда аудандағы 40 ауылға қатысты сараланған саясат қандай болады?","o":["Халқы ең аз ауылдарға жаңа нысандар салу","Әлеуеті жоғары ауылдарға инфрақұрылым шоғырландыру","Шалғай ауылдарды облыс орталығына көшіру","Қаржыны ауылдарға халық санына қарамай тең бөлу"],"t":"Ауыл мен өңірлер","a":1,"e":"Ақша аз болса, оны шашыратпай, әлеуеті жоғары (тірек) ауылдарға шоғырландырады. «Сараланған» деген — бәріне бірдей емес, жағдайына қарай.","n":54},{"q":"TOWS матрицасындағы WT стратегиясының мәні неде?","o":["Күшті тұстармен мүмкіндікті пайдалану","Күшті тұстар арқылы қатерді бейтараптау","Мүмкіндік есебінен әлсіз тұсты жою","Әлсіз тұстарды азайтып, қатерден сақтану"],"t":"Талдау әдістері","a":3,"e":"WT = Weakness + Threat: әлсіз тұсты азайту және қатерден сақтану. SO — күш + мүмкіндік, ST — күш + қатер, WO — әлсіздік + мүмкіндік.","n":55},{"q":"Өңірде жұмыспен қамтылғандардың 30 %-ы, елде 15 %-ы өнеркәсіпте істейді. Өнеркәсіптің локализация коэффициенті (LQ) қанша және ол нені білдіреді?","o":["LQ = 2; өңір өнеркәсіпке маманданған","LQ = 15; өңірде өнеркәсіп үлесі тым төмен","LQ = 0,5; өңір өнеркәсіпке маманданбаған","LQ = 1; өңір құрылымы ел орташасына тең"],"t":"Есептер","a":0,"e":"LQ = өңірдегі үлес ÷ елдегі үлес = 30 ÷ 15 = 2. LQ > 1 болса, өңір сол салаға маманданған.","n":56},{"q":"Өңірдегі 800 мың халықтың 480 мыңы қалада тұрады. Урбандалу деңгейі қанша?","o":["48 %","60 %","40 %","32 %"],"t":"Есептер","a":1,"e":"Урбандалу деңгейі = қала халқы ÷ барлық халық × 100 % = 480 ÷ 800 × 100 = 60 %.","n":57},{"q":"«Бірыңғай терезе» қағидасы инвестицияны қолдаудың қай құралдарына жатады?","o":["Субсидиялық","Институционалдық","Салықтық-фискалдық","Кедендік-тарифтік"],"t":"Экономика және инвестиция","a":1,"e":"«Бірыңғай терезе» ақша бермейді және салықты азайтпайды, ол рәсімдерді жеңілдетеді. Бұл — институционалдық құрал.","n":58},{"q":"Қазіргі үрдістер өзгеріссіз жалғасады деген болжамға негізделген сценарий қалай аталады?","o":["Инновациялық","Оптимистік","Инерциялық","Базалық"],"t":"Талдау әдістері","a":2,"e":"Инерция — бұрынғы қозғалыстың жалғасуы. Үрдістер өзгеріссіз жалғасады деген сценарий — инерциялық.","n":59},{"q":"Нақты аумақтың немесе қаланың нақты уақыттағы деректермен байланысқан цифрлық көшірмесі қалай аталады?","o":["Цифрлық егіз","Электрондық атлас","Цифрлық мұрағат","Виртуалды тур"],"t":"Цифрлық технология","a":0,"e":"Нақты уақыттағы деректермен байланысқан цифрлық көшірме — цифрлық егіз (digital twin). Электрондық атлас нақты уақытта жаңармайды.","n":60},{"q":"Тәуекелге жауап беру стратегиясының «беру» түріне қай мысал сай келеді?","o":["Ғимарат конструкциясын күшейту","Қауіпті жобадан мүлде бас тарту","Нысанды зілзаладан сақтандыру","Шығынды өз қаражатынан жабу"],"t":"Талдау әдістері","a":2,"e":"«Беру» — тәуекелді басқа тарапқа өткізу, мысалы сақтандыру. Конструкцияны күшейту — азайту, жобадан бас тарту — болдырмау, өз қаражатынан жабу — қабылдау.","n":61},{"q":"«Көлікке бағдарланған даму» қағидасы нені көздейді?","o":["Тұрғын және іскерлік аймақты көлік торабы маңына шоғырландыруды","Тұрғын аудандарды магистральдан алшақ, сирек етіп салуды","Автотұрақ санын қала орталығында бірнеше есе көбейтуді","Жүк ағынын қаланың айналма жолына шығаруды"],"t":"Қала және урбандалу","a":0,"e":"Көлікке бағдарланған даму (TOD): тұрғын үй мен кеңселер көлік торабының маңына тығыз салынады, адамдар жеке көлікке аз тәуелді болады.","n":62},{"q":"Белгілі бір көрсеткіштің кеңістіктік таралуын бейнелейтін карта қалай аталады?","o":["Көрнекі сызба-нұсқа","Навигациялық карта","Топографиялық карта","Тақырыптық карта"],"t":"GIS және карталар","a":3,"e":"Бір тақырыпты (мысалы, халық тығыздығын) көрсететін карта — тақырыптық. Топографиялық карта жер бедері мен жалпы нысандарды көрсетеді.","n":63},{"q":"«Жасыл» экономика моделін қай белгі дұрыс сипаттайды?","o":["Ресурс үнемдеу және жаңартылатын энергияны пайдалану","Көмір энергетикасын кеңейту және өндіріс көлемін ұлғайту","Қалдықтарды сұрыптамай көму және шикізатты экспорттау","Табиғи аумақты қысқарту және жеке көлікті ынталандыру"],"t":"Тұрақты даму","a":0,"e":"«Жасыл» экономика — ресурс үнемдеу және жаңартылатын энергия (күн, жел). Қалған нұсқалардың бәрі табиғатқа зиян.","n":64},{"q":"Ауылдық аумақтардың ел үшін басты стратегиялық рөлі қандай?","o":["Жоғары білім орталығы қызметін атқару","Азық-түлік қауіпсіздігін қамтамасыз ету","Қаржы нарығын реттеуді қамтамасыз ету","Әуе қатынасының торабы қызметін атқару"],"t":"Ауыл мен өңірлер","a":1,"e":"Ауыл елді азық-түлікпен қамтамасыз етеді, сондықтан басты рөлі — азық-түлік қауіпсіздігі.","n":65},{"q":"Аумақтың ел дамуындағы рөлі мен бірегей арналымын не анықтайды?","o":["Іс-шара","Миссия","Пайым","Басымдық"],"t":"Жоспарлау негіздері","a":1,"e":"Миссия — аумақтың рөлі мен бірегей арналымы («не үшін бармыз?»). Пайым — болашақ бейнесі.","n":66},{"q":"Ауданы 2000 м² учаскеде әр қабаты 500 м² болатын 6 қабатты үй салынды. Еден ауданының коэффициенті (FAR) қанша?","o":["0,25","3,0","1,5","1,2"],"t":"Есептер","a":2,"e":"FAR = барлық қабаттың ауданы ÷ учаске ауданы = (500 × 6) ÷ 2000 = 3000 ÷ 2000 = 1,5.","n":67},{"q":"Өңірлік жоспарлаудың басты ерекшелігі қандай тепе-теңдікті табумен байланысты?","o":["Облыс орталығы мен аудандар бюджеті арасындағы","Мемлекеттік және шетелдік инвестиция көлемі арасындағы","Ұлттық мақсаттар мен аумақ мүмкіндіктері арасындағы","Өнеркәсіп пен сауда салаларының табысы арасындағы"],"t":"Жоспарлау негіздері","a":2,"e":"Өңірлік жоспарлау ұлттық мақсаттар мен нақты аумақтың мүмкіндіктерін теңестіреді: жоғарыдан — мақсат, төменнен — мүмкіндік.","n":68},{"q":"Орталық орындар теориясының негізін қалаған неміс географы кім?","o":["Иоганн фон Тюнен","Альфред Вебер","Август Лёш","Вальтер Кристаллер"],"t":"Теориялар мен ғалымдар","a":3,"e":"Орталық орындар теориясы — Вальтер Кристаллер (1933). Тюнен — ауыл шаруашылығы белдеулері, Вебер — өнеркәсіпті орналастыру. Лёш бұл теорияны кейін дамытқан.","n":69},{"q":"Үлкен деректер массивінен заңдылықтарды тауып, үрдісті болжайтын жасанды интеллект әдісі қайсы?","o":["Қағаз картография","Іріктемелі сауалнама","Кадастрлық түсіру","Машиналық оқыту"],"t":"Цифрлық технология","a":3,"e":"Машиналық оқыту — деректен заңдылықты өзі тауып, болжам жасайтын ЖИ әдісі.","n":70},{"q":"Бақыланбайтын урбандалудың салдары қайсы?","o":["Инженерлік желі жүктемесінің азаюы","Қала шетіндегі бейберекет құрылыс","Өңірлік теңсіздіктің жойылуы","Ауыл халқы санының күрт өсуі"],"t":"Қала және урбандалу","a":1,"e":"Бақыланбаса, қала шеті бейберекет құрылысқа толады, желілер мен жолдарға жүктеме артады (азаймайды).","n":71},{"q":"Бюджет қаражаты есебінен инфрақұрылым мен әлеуметтік нысандарды дамыту инвестицияның қай түріне жатады?","o":["Мемлекеттік","Портфельдік","Жеке","Шетелдік"],"t":"Экономика және инвестиция","a":0,"e":"Қаражат көзі — бюджет, демек инвестиция мемлекеттік. Портфельдік инвестиция — бағалы қағаздарға салым.","n":72},{"q":"Стратегиялық жоспарлау процесінде аумақтың пайымы мен миссиясы қай жұмыстан кейін бірден айқындалады?","o":["Мақсатты іс-шараларға бөлшектеуден кейін","Жоспардың орындалуын бағалаудан кейін","Қазіргі жай-күйді талдаудан кейін","Балама даму нұсқаларын таңдаудан кейін"],"t":"Жоспарлау негіздері","a":2,"e":"Алдымен «қазір қайдамыз?» (жай-күйді талдау), содан кейін «қайда барамыз?» (пайым мен миссия). Мақсат, балама және іс-шаралар одан кейін келеді.","n":73},{"q":"Тұрақты даму мақсаттарын (ТДМ) қай ұйым қабылдады?","o":["Халықаралық валюта қоры","Дүниежүзілік сауда ұйымы","Біріккен Ұлттар Ұйымы","Еуразиялық экономикалық одақ"],"t":"Тұрақты даму","a":2,"e":"Тұрақты даму мақсаттарын 2015 жылы Біріккен Ұлттар Ұйымы (БҰҰ) қабылдады.","n":74},{"q":"ЖИ моделі ескі әрі толық емес деректермен оқытылып, халық өсімін қате болжады. Бұл қай қағиданы дәлелдейді?","o":["Нәтиже сапасы бастапқы дерек сапасына тәуелді","Модель күрделенген сайын болжам қатесі азаяды","Ескі дерек ұзақ мерзімді болжамға қолайлырақ","Жасанды интеллект демографиялық болжамға жарамсыз"],"t":"Цифрлық технология","a":0,"e":"«Garbage in — garbage out»: нашар дерек нашар нәтиже береді. Модель қанша күрделі болса да, деректің сапасын алмастыра алмайды.","n":75},{"q":"Мақсаттар ағашының жоғарғы деңгейінде не орналасады?","o":["Ресурстарға қойылатын шектеулер","Салалар бойынша нақты міндеттер","Орындаушыларға берілген іс-шаралар","Пайымнан туындайтын бас мақсат"],"t":"Жоспарлау негіздері","a":3,"e":"Ағаштың төбесінде — пайымнан шыққан бас мақсат. Төменде — ішкі мақсаттар, міндеттер, одан кейін іс-шаралар.","n":76},{"q":"Заманауи қала көлік саясаты неге басымдық береді?","o":["Әуе көлігіне","Жеке автокөлікке","Қоғамдық көлікке","Жүк көлігіне"],"t":"Қала және урбандалу","a":2,"e":"Қоғамдық көлік аз орын алып, көп адам тасиды, кептеліс пен ауаның ластануын азайтады.","n":77},{"q":"Мониторинг барысында нақты деректер жиналғаннан кейін келесі қадам қандай?","o":["Ауытқу себептері туралы есепті жариялау","Жоспардың жаңа пайымын тұжырымдау","Келесі кезеңнің бюджетін бекіту","Нақты мәнді нысаналы мәнмен салыстыру"],"t":"Мониторинг және индикатор","a":3,"e":"Мониторинг реті: дерек жинау → нақты мәнді нысаналы мәнмен салыстыру → ауытқудың себебін табу → түзету. Салыстырмай тұрып ауытқу туралы есеп жазуға болмайды.","n":78},{"q":"Қазақстанның оңтүстік өңірлерін қай белгілер сипаттайды?","o":["Астық шаруашылығы және халықтың азаюы","Мұнай-газ өндіру және теңіз порттары","Аграрлық сектор және жоғары халық тығыздығы","Тау-кен металлургиясы және сирек қоныстану"],"t":"Ауыл мен өңірлер","a":2,"e":"Оңтүстік — аграрлық сектор және халқы тығыз. Батыс — мұнай-газ, солтүстік — астық, шығыс пен орталық — металлургия.","n":79},{"q":"Қазақстан жағдайында макроөңір ретінде қандай аумақ қарастырылады?","o":["Қала ішіндегі әкімшілік аудандар","Бірнеше облысты қамтитын аумақ","Облыс орталығына іргелес қала маңы","Бір ауданға кіретін ауылдық округтер"],"t":"Ауыл мен өңірлер","a":1,"e":"«Макро» — ірі. Макроөңір бірнеше облысты қамтиды, мысалы Батыс немесе Оңтүстік өңір.","n":80},{"q":"Спутниктік навигация мен датчиктер арқылы тыңайтқыш пен суды егістің әр бөлігіне мөлшерлеп беру қалай аталады?","o":["Тәлімі егіншілік","Ауыспалы егіс","Дәлдікті егіншілік","Экстенсивті егіншілік"],"t":"Цифрлық технология","a":2,"e":"Дәлдікті егіншілік: GPS пен датчик арқылы әр бөлікке керек мөлшер ғана беріледі. Тәлімі егіншілік — суармай, жаңбыр суымен егу.","n":81},{"q":"Мерзімдер, жауаптылар және ресурстар белгіленетін іске асыру құжаты қайсы?","o":["SWOT матрицасы","Пайым тұжырымы","Іс-қимыл жоспары","Миссия мәтіні"],"t":"Жоспарлау негіздері","a":2,"e":"Кім, қашан, қандай ресурспен — осының бәрі іс-қимыл жоспарында жазылады.","n":82},{"q":"Жалпыұлттық басымдықтарды аумақтың нақты жағдайына бейімдеп жүзеге асыратын кім?","o":["Ғылыми-сараптамалық ұйымдар","Орталық мемлекеттік органдар","Халықаралық қаржы ұйымдары","Жергілікті атқарушы органдар"],"t":"Жоспарлау негіздері","a":3,"e":"Ұлттық басымдықты жергілікті жерде іске асыратын — жергілікті атқарушы органдар, яғни әкімдіктер.","n":83},{"q":"Екі қабат бірдей аумақты қамтиды, бірақ картада бір-біріне сәйкес келмей, ығысып тұр. Ең ықтимал себеп қайсы?","o":["Қабат түстерінің бірдей таңдалуы","Карта атауының дұрыс жазылмауы","Координаталар жүйелерінің әртүрлі болуы","Атрибуттар кестесінің тым үлкен болуы"],"t":"GIS және карталар","a":2,"e":"Қабаттар ығысып тұрса, алдымен координаталар жүйесін (проекциясын) тексер: екеуі әртүрлі болуы мүмкін. Түс, атау, кесте көлемі орынға әсер етпейді.","n":84},{"q":"PEST-талдау қандай факторларды зерттейді?","o":["Тарихи, мәдени, демографиялық, этникалық","Өндірістік, қаржылық, кадрлық, логистикалық","Саяси, экономикалық, әлеуметтік, технологиялық","Табиғи, экологиялық, климаттық, геологиялық"],"t":"Талдау әдістері","a":2,"e":"PEST: Political — саяси, Economic — экономикалық, Social — әлеуметтік, Technological — технологиялық.","n":85},{"q":"Шекаралық өңірлердің басты стратегиялық артықшылығы неде?","o":["Ел орталығына ең жақын орналасуында","Халық тығыздығының ең жоғары болуында","Инфрақұрылымының толық қалыптасуында","Транзиттік әлеует пен трансшекаралық саудада"],"t":"Ауыл мен өңірлер","a":3,"e":"Шекарада тұрған өңір транзит пен көрші елмен саудадан пайда көреді.","n":86},{"q":"Ауылда жұмыс орны жоқтықтан халық көшуде, ал инфрақұрылымның әлсіздігі бизнестің келуіне кедергі. Қай шешім тиімдірек?","o":["Ауылды көрші округке қосып жіберу","Инфрақұрылым мен өндірісті қатар дамыту","Отбасыларға бір реттік төлем беру","Көшуге әкімшілік шектеу енгізу"],"t":"Ауыл мен өңірлер","a":1,"e":"Мәселе екі жақты: жұмыс жоқ, инфрақұрылым әлсіз. Біреуін ғана шешу аз, екеуін қатар дамыту керек. Төлем мен тыйым себепті жоймайды.","n":87},{"q":"Тұрақты даму анықтамасы бойынша қазіргі қажеттілік қандай шартпен қанағаттандырылуы тиіс?","o":["Болашақ ұрпақтың мүмкіндігіне нұқсан келтірмей","Дамушы елдердің өсу қарқынын шектей отырып","Табиғи ресурсты пайдалануды біртіндеп тоқтата отырып","Экономикалық өсуді тұрақты бір деңгейде ұстап"],"t":"Тұрақты даму","a":0,"e":"Анықтамасы: қазіргі ұрпақтың қажеттілігін болашақ ұрпақтың мүмкіндігіне нұқсан келтірмей қанағаттандыру.","n":88},{"q":"Моноқаланы дамытудың негізгі бағыты қайсы?","o":["Экономиканы әртараптандыру","Тұрғындарды толық көшіру","Өндіріс түрін бірге дейін қысқарту","Қала құраушы кәсіпорынды ұлғайту"],"t":"Қала және урбандалу","a":0,"e":"Моноқаланың қаупі — бір кәсіпорынға тәуелділік. Шешімі — экономиканы әртараптандыру. Сол кәсіпорынды ұлғайту тәуелділікті күшейтеді.","n":89},{"q":"Стратегиялық жоспардың орындалу барысын жүйелі әрі үздіксіз қадағалау қалай аталады?","o":["Зоналау","Мониторинг","Болжамдау","Нормалау"],"t":"Мониторинг және индикатор","a":1,"e":"Мониторинг — үнемі әрі жүйелі қадағалау. Бағалау белгілі бір кезеңде жүргізіледі.","n":90},{"q":"Қала кептелісті азайту үшін тек жол кеңейтті, бірақ жеке көлік саны одан әрі өсті. Орнықты көлік саясатына сай шешім қайсы?","o":["Жаяу жүргіншілер жолын қысқартып, жолақ қосу","Жедел автобус жүйесі мен велосипед жолдарын дамыту","Тұрғын аудандарды қала шетіне қарай созу","Орталықтағы көшелерге қосымша автотұрақ салу"],"t":"Қала және урбандалу","a":1,"e":"Жол кеңейтсе, көлік одан да көбейеді. Орнықты шешім — жедел автобус (BRT) пен велосипед жолдары, яғни жеке көлікке балама беру.","n":91},{"q":"Орнықты инфрақұрылымның экологиялық каркасына не кіреді?","o":["Метро мен жеңіл рельсті көлік","Мектептер мен емхана ғимараттары","Жасыл алаңдар мен қорғау ормандары","Электр желілері мен қосалқы станциялар"],"t":"Тұрақты даму","a":2,"e":"Экологиялық каркас — жасыл алаңдар, саябақтар, қорғау ормандары. Метро — көлік, мектеп — әлеуметтік, электр желісі — инженерлік каркас.","n":92},{"q":"Нысаналы көрсеткіш – 200 км жол, нақты салынғаны – 170 км, қаражат толық жұмсалды. Дұрыс қорытынды қайсы?","o":["Мақсат 30 %-ға орындалды, жобаны тоқтату қажет","Мақсат 85 %-ға орындалды, сондықтан тиімділік 100 %-ға тең","Мақсат 85 %-ға орындалды, шығын себебін талдау қажет","Қаражат толық игерілгендіктен, мақсат толық орындалды"],"t":"Есептер","a":2,"e":"170 ÷ 200 × 100 = 85 %. Ақша толық кетті, ал мақсат толық орындалмады, сондықтан шығынның себебін талдау керек.","n":93},{"q":"Интегралды индексті есептегенде көрсеткіштер не үшін нормаланады?","o":["Деректердің ресми дереккөзден алынғанын растау үшін","Маңызы төмен көрсеткіштерді тізімнен шығарып тастау үшін","Өңірдің болашақ даму деңгейін алдын ала болжау үшін","Әртүрлі өлшем бірлігін салыстырмалы түрге келтіру үшін"],"t":"Талдау әдістері","a":3,"e":"Көрсеткіштердің бірлігі әртүрлі (км, теңге, %). Қосу үшін оларды бір шкалаға келтіреді — бұл нормалау.","n":94},{"q":"Маятниктік көші-қонды зерттеуге ең қолайлы Big Data көзі қайсы?","o":["Кәсіпорындардың жылдық баланс есебі","Он жылда бір жүргізілетін халық санағы","Ұялы байланыс операторларының деректері","Топографиялық карталардың мұрағаты"],"t":"Цифрлық технология","a":2,"e":"Маятниктік көші-қон — күн сайын жұмысқа барып қайту. Мұндай күнделікті қозғалысты ұялы байланыс деректері ғана көрсетеді, санақ 10 жылда бір рет болады.","n":95},{"q":"Қала сенсорлар орнатты, бірақ мекемелер деректермен алмаспайды, тұрғындар қызметті пайдаланбайды. «Ақылды қаланың» қай шарты орындалмаған?","o":["Сенсорлар санының халық санына тең болуы","Инженерлік желілердің жекеге толық берілуі","Институционалдық дайындық пен тұрғындар қатысуы","Қала аумағының белгілі бір мөлшерден асуы"],"t":"Цифрлық технология","a":2,"e":"Ақылды қала — тек сенсор емес. Мекемелердің дерек алмасуы — институционалдық дайындық, тұрғындардың қызметті пайдалануы — қатысу. Екеуі де жоқ.","n":96},{"q":"SMART қағидасындағы «R» (relevant) әрпі мақсатқа қандай талап қояды?","o":["Мерзіммен шектелуі","Нақты тұжырымдалуы","Сандық түрде өлшенуі","Маңызды әрі орынды болуы"],"t":"Мониторинг және индикатор","a":3,"e":"SMART: S — нақты, M — өлшенетін, A — қолжетімді, R — маңызды әрі орынды (relevant), T — мерзімді.","n":97},{"q":"Өсу полюсі құрылғанымен, айналадағы аудандар дамымай қалды. Теория тұрғысынан ең ықтимал себеп қайсы?","o":["Полюстегі жетекші саланың инновациялық сипатта болуы","Полюсті аумақпен жалғайтын инфрақұрылымның болмауы","Аудандарда халықтың біркелкі орналасуы","Полюске шетелдік инвестицияның көп тартылуы"],"t":"Теориялар мен ғалымдар","a":1,"e":"Полюстен даму айналаға жол, байланыс, логистика арқылы тарайды. Инфрақұрылым болмаса, полюс оқшау қалады.","n":98},{"q":"Ауданның транзиттік жол бойында орналасуы күшті тұсы, ал халықаралық дәліздің ашылуы мүмкіндігі болып табылады. Қандай стратегия осы екеуін байланыстырады?","o":["Дәліз бойында логистикалық орталық құру","Транзиттік көлікке толық тыйым салу","Ауыл мектептерін күрделі жөндеуден өткізу","Жүк тасымалын көрші ауданға ауыстыру"],"t":"Талдау әдістері","a":0,"e":"Күшті тұс + мүмкіндік = SO стратегиясы. Транзиттік орын мен халықаралық дәлізді логистикалық орталық біріктіреді.","n":99},{"q":"Қаланы басқаруда сенсорларды, деректерді және цифрлық қызметтерді кеңінен қолданатын тұжырымдама қалай аталады?","o":["Ақылды қала","Бақ-қала","Серік қала","Ықшам қала"],"t":"Цифрлық технология","a":0,"e":"Сенсор, дерек, цифрлық қызмет — ақылды қала (Smart City). Бақ-қала — Говардтың жасыл қаласы, ықшам қала — тығыз салынған қала.","n":100},{"q":"«Аудандағы сәби өлімінің төмендеуі» көрсеткіші индикатордың қай түріне жатады?","o":["Процесс индикаторына","Ресурс индикаторына","Түпкі нәтиже индикаторына","Тікелей нәтиже индикаторына"],"t":"Мониторинг және индикатор","a":2,"e":"Сәби өлімінің азаюы — адам өміріндегі түпкі өзгеріс, яғни түпкі нәтиже. Салынған аурухана саны — тікелей нәтиже, жұмсалған ақша — ресурс.","n":101},{"q":"Ресурсы мол өңірге инвестор келмейді: рұқсат алу ұзақ, рәсімдері күрделі. Тартымдылықтың қай факторы әлсіз?","o":["Еңбек ресурсының саны","Институционалдық орта","Ресурстық-шикізаттық әлеует","Нарық ауқымы"],"t":"Экономика және инвестиция","a":1,"e":"Рұқсат алу мен рәсімдер — ереже мен мекемелер туралы, яғни институционалдық орта. Ресурс бар екені сұрақта айтылған.","n":102},{"q":"Кеңістіктік деректер инфрақұрылымының негізгі мақсаты қандай?","o":["Барлық картаны тек қағаз түрінде мұрағатқа өткізу","Деректің бір нысан бойынша бірнеше рет жиналуын қолдау","Деректі бірыңғай стандартқа келтіріп, ортақ қолжетімді ету","Әр ұйымның деректерін жеке форматта оқшау сақтау"],"t":"GIS және карталар","a":2,"e":"Мақсаты — деректі бір стандартқа келтіріп, барлығына ортақ қолжетімді ету. Сонда бір нысан қайта-қайта өлшенбейді.","n":103},{"q":"Эбенезер Говардтың «бақ-қала» тұжырымдамасының басты идеясы қандай?","o":["Қаланы автокөлікке арналған биік мұнаралармен салу","Жасыл белдеумен қоршалған шағын дербес қалалар құру","Қаланы көлік желісі бойымен шексіз таспамен созу","Өнеркәсіпті қала орталығына толық шоғырландыру"],"t":"Теориялар мен ғалымдар","a":1,"e":"Говардтың бақ-қаласы — жасыл белдеумен қоршалған, шағын, өзін-өзі қамтитын қала: қала мен ауылдың артықшылығы бірге.","n":104},{"q":"Екі жобаның табыстылығы бірдей. Өңірлік тұрғыдан қайсысы басымырақ болады?","o":["Инфрақұрылымға ең көп жүктеме түсіретін жоба","Жабдығы толық импортталатын, оқшау жұмыс істейтін жоба","Жұмысшыларын басқа өңірден вахтамен әкелетін жоба","Мультипликативтік әсері жоғары, басымдыққа сай жоба"],"t":"Экономика және инвестиция","a":3,"e":"Мультипликативтік әсер — жобаның басқа салаларды да дамытуы. Табыс бірдей болса, өңірге пайдасы көбірегі таңдалады.","n":105},{"q":"Қазақстанның батыс өңірлері ең алдымен қай ресурсқа бай?","o":["Астық пен ұнға","Мақта мен күрішке","Орман мен ағашқа","Мұнай мен газға"],"t":"Ауыл мен өңірлер","a":3,"e":"Батыс Қазақстан (Атырау, Маңғыстау, Ақтөбе, БҚО) — мұнай мен газ. Астық — солтүстік, мақта мен күріш — оңтүстік.","n":106},{"q":"Өңірлік деректердің салыстырымдылығын қамтамасыз ететін талап қайсы?","o":["Әр өңірге жеке әдістеме және еркін таңдалған кезең","Тек сапалық бағалау және сарапшының жеке пікірі","Бірыңғай әдістеме, бірдей кезең және аумақтық шекара","Көрсеткіш санының мейлінше көп әрі қайталанатын болуы"],"t":"Талдау әдістері","a":2,"e":"Салыстыру үшін шарт бірдей болуы керек: бір әдістеме, бір кезең, бір аумақтық шекара.","n":107},{"q":"Тұрақты дамудың жоспарлаудағы «көлденең қағида» болуы нені білдіреді?","o":["Көрші өңірлермен келісімде қолданылатынын","Құжаттың жеке бөлімі ретінде жазылатынын","Экология органының құзыретіне жататынын","Жоспардың барлық шешіміне енгізілетінін"],"t":"Тұрақты даму","a":3,"e":"«Көлденең» — бір бөлімде емес, барлық бөлім арқылы өтеді. Тұрақты даму жоспардың әр шешіміне енгізіледі.","n":108},{"q":"Қала құрылысы регламентінде құрылыстың қандай шекті параметрлері белгіленеді?","o":["Құны, өтелу мерзімі, инвестордың табысы","Жобалау уақыты, авторы, сызба масштабы","Биіктігі, тығыздығы, құрылыс коэффициенті","Мердігері, жұмысшы саны, техника түрі"],"t":"Қала және урбандалу","a":2,"e":"Регламент ғимараттың қандай болуы керегін шектейді: биіктігі, тығыздығы, құрылыс коэффициенті. Құны мен мердігері оған кірмейді.","n":109},{"q":"Облыс жолға бөлінген қаражаттың толық игерілгенін ғана есептеп, жол сапасының өзгерісін өлшемеді. Қай тәсілдің талабы орындалмады?","o":["Қысқа мерзімді кірісті болжау","Нәтижеге бағдарланған бюджеттеу","Шығынды инфляцияға индекстеу","Бюджет тапшылығын шектеу"],"t":"Экономика және инвестиция","a":1,"e":"Тек ақшаның игерілгені есептелген, ал нәтиже (жол сапасы) өлшенбеген. Демек, нәтижеге бағдарланған бюджеттеу талабы орындалмаған.","n":110},{"q":"Белгілі бір салада өзара байланысты кәсіпорындардың, жеткізушілердің және ғылыми мекемелердің географиялық шоғыры қалай аталады?","o":["Кластер","Холдинг","Консорциум","Агломерация"],"t":"Теориялар мен ғалымдар","a":0,"e":"Кластер — бір саладағы кәсіпорындар, жеткізушілер және ғылыми мекемелердің бір жердегі шоғыры. Агломерация — елді мекендер шоғыры. Холдинг пен консорциум — заңдық бірлестік.","n":111},{"q":"Төмендегі көрсеткіштердің қайсысы әлеуметтік көрсеткіштер тобына жатады?","o":["Инвестиция көлемі","Жол тығыздығы","Экспорт құрылымы","Жұмыссыздық деңгейі"],"t":"Талдау әдістері","a":3,"e":"Жұмыссыздық адамдардың өмір жағдайын көрсетеді, сондықтан әлеуметтік көрсеткіш. Инвестиция мен экспорт — экономикалық, жол тығыздығы — инфрақұрылымдық.","n":112},{"q":"Қалаулы және қазіргі жай-күй арасындағы алшақтықты өлшейтін әдіс қайсы?","o":["PEST-талдау","GAP-талдау","Сценарийлік талдау","SWOT-талдау"],"t":"Талдау әдістері","a":1,"e":"Gap — ағылшынша «алшақтық». GAP-талдау қалаулы жай-күй мен қазіргінің арасын өлшейді.","n":113},{"q":"Елді шаруашылық мамандануы, ресурстық әлеуеті және өндірістік байланысы бойынша біртұтас бөліктерге бөлу қалай аталады?","o":["Экономикалық аудандастыру","Функционалдық зоналау","Әкімшілік-аумақтық бөлу","Агломерациялық шоғырлану"],"t":"Теориялар мен ғалымдар","a":0,"e":"Мамандану, ресурс, өндірістік байланыс бойынша бөлу — экономикалық аудандастыру. Функционалдық зоналау қала ішінде жасалады, әкімшілік бөлу — басқару үшін.","n":114},{"q":"Рекреациялық аймақ қандай мақсатқа арналады?","o":["Демалыс пен көгалдандыруға","Өнеркәсіп пен қоймаларға","Басқару мен қызмет көрсетуге","Тұрғын үй құрылысына"],"t":"Қала және урбандалу","a":0,"e":"Рекреация — демалу, күш жинау. Аймаққа саябақ, көгал, жағажай кіреді.","n":115},{"q":"Ірі зауыт жобасы экономикалық тиімді, бірақ экологиялық тәуекелі жоғары. Тұрақты даму тұрғысынан жоспарлаушының дұрыс әрекеті қайсы?","o":["Экономикалық пайдасы үшін жобаны бекіту","Тәуекелі жоғары болғандықтан жобадан бас тарту","Барлық салдарды бағалап, ымыралы нұсқаны таңдау","Экологиялық бағалауды іске қосылғаннан кейін жүргізу"],"t":"Тұрақты даму","a":2,"e":"Тұрақты даму — экономика, қоғам және экология арасындағы тепе-теңдік. Сондықтан бірден бекітпейді де, бас тартпайды да: барлық салдарды бағалап, ымыралы нұсқаны таңдайды.","n":116},{"q":"Агломерациялық үнемнің көзіне қайсысы жатады?","o":["Еңбек нарығының тарылуы","Халықтың сирек орналасуы","Кәсіпорындардың бір-бірінен алшақтығы","Инфрақұрылымды ортақ пайдалану"],"t":"Теориялар мен ғалымдар","a":3,"e":"Агломерациялық үнем — бір жерге шоғырланғаннан болатын үнем: жолды, желіні, қызметті ортақ пайдалану. Қалған нұсқалар шоғырлануға қарама-қарсы.","n":117},{"q":"Цифрлық жоспарлаудың дәстүрлі жоспарлаудан басты айырмасы неде?","o":["Қоғамның талқылауға қатысуын шектеуінде","Мониторинг кезеңін мүлде қажет етпеуінде","Мерзімді статистика мен қағаз құжатқа сүйенуінде","Нақты уақытта жаңаратын деректерге негізделуінде"],"t":"Цифрлық технология","a":3,"e":"Цифрлық жоспарлау нақты уақытта жаңаратын деректі қолданады. Мерзімді статистика мен қағаз — дәстүрлі тәсіл.","n":118},{"q":"Кәсіпорын тұрғын үйлерге тым жақын салынбақ. Зиянды әсерді шектеу үшін ең алдымен қай аймақ белгіленеді?","o":["Қоғамдық-іскерлік аймақ","Су қорғау аймағы","Санитарлық-қорғау аймағы","Арнайы экономикалық аймақ"],"t":"Қала және урбандалу","a":2,"e":"Санитарлық-қорғау аймағы — кәсіпорын мен тұрғын үй арасындағы зиянды әсерден сақтайтын аралық. Су қорғау аймағы — өзен-көл маңында.","n":119},{"q":"Жобаның таза келтірілген құны (NPV) теріс болып шықты. Бұл нені білдіреді?","o":["Жобаның әлеуметтік әсері мүлде жоқ","Жоба бірінші жылдан бастап пайда әкеледі","Дисконт мөлшерлемесі нөлге тең алынған","Дисконтталған кіріс салынған қаржыны өтемейді"],"t":"Экономика және инвестиция","a":3,"e":"NPV — дисконтталған кіріс пен инвестицияның айырмасы. Теріс болса, кіріс салынған ақшаны ақтамайды.","n":120},{"q":"Тұрақты дамудың классикалық анықтамасы қай құжатта жарияланды?","o":["1987 жылғы Брундтланд комиссиясының баяндамасында","1933 жылғы Афина хартиясының қорытынды мәтінінде","1972 жылғы Рим клубының «Өсу шектері» баяндамасында","1997 жылғы Киото хаттамасының кіріспе бөлімінде"],"t":"Тұрақты даму","a":0,"e":"1987 жыл, Брундтланд комиссиясы, «Біздің ортақ болашағымыз» баяндамасы. Афина хартиясы — қала құрылысы, Рим клубы — «Өсу шектері», Киото — климат.","n":121},{"q":"Аудан ауқымындағы жоспарлау мемлекеттік жоспарлаудың қай аумақтық деңгейіне жатады?","o":["Өңірлік","Республикалық","Жергілікті","Салалық"],"t":"Жоспарлау негіздері","a":2,"e":"Деңгейлер: республикалық — бүкіл ел, өңірлік — облыс, жергілікті — аудан, қала, ауыл.","n":122},{"q":"Елді мекендерді қызмет көрсету ауқымына қарай иерархиялық жүйе ретінде түсіндіретін теория қайсы?","o":["Орталық орындар теориясы","Өсу полюстері теориясы","Экономикалық аудандастыру теориясы","Агломерациялық даму теориясы"],"t":"Теориялар мен ғалымдар","a":0,"e":"«Иерархия» және «қызмет көрсету ауқымы» — Кристаллердің орталық орындар теориясы. Өсу полюстері жетекші сала туралы айтады.","n":123},{"q":"Агроөнеркәсіптік кешен шеңберінде қосылған құнды ауылда қалдыру үшін не қажет?","o":["Барлық өңдеу кәсіпорнын ірі қалаларда орналастыру","Шикізат өндірісін өңдеумен, сақтаумен және өткізумен байланыстыру","Ауыл шаруашылығы жерлерін өнеркәсіптік мақсатқа ауыстыру","Шикізатты маусым кезінде делдалдарға арзан бағамен өткізу"],"t":"Ауыл мен өңірлер","a":1,"e":"Қосылған құн өңдеу кезінде пайда болады. Ауылда өндіріс + өңдеу + сақтау + өткізу тізбегі болса, ақша ауылда қалады.","n":124},{"q":"Интегралды индексі жоғары өңірді бағалағанда неге жеке көрсеткіштерді де талдау қажет?","o":["Жоғары индекс есептеу қатесінің белгісі саналады","Индексті басқа өңірлермен салыстыруға болмайды","Индекс бір саланың деректеріне ғана негізделеді","Жалпы баға нақты проблемаларды жасыруы мүмкін"],"t":"Талдау әдістері","a":3,"e":"Орташа баға жақсы болса да, ішінде нашар көрсеткіш жасырынып қалуы мүмкін (мысалы, табыс жоғары, ал экология нашар).","n":125},{"q":"Қала тұрғындардың жүріс-тұрыс деректерін жинап, ашық жариялады. Мұнда цифрлық жоспарлаудың қай қатері туындайды?","o":["Есептеу қуатының тапшылығы","Технологияның қымбаттауы","Деректердің ескіруі","Жеке өмірге қол сұғу"],"t":"Цифрлық технология","a":3,"e":"Адамдардың қайда жүргені туралы дерек — жеке ақпарат. Оны ашық жариялау — жеке өмірге қол сұғу қаупі.","n":126},{"q":"Мемлекеттік жоспарлау құжаттары иерархиясының жоғарғы буынында не тұрады?","o":["Аумақтық даму бағдарламалары","Ұлттық стратегиялық құжаттар","Мемлекеттік органдардың даму жоспарлары","Жергілікті бюджеттің шығыс жоспарлары"],"t":"Жоспарлау негіздері","a":1,"e":"Иерархияның төбесінде — ұлттық стратегиялық құжаттар. Аумақтық бағдарламалар мен органдардың жоспарлары соларға бағынады.","n":127},{"q":"Нүкте, сызық және аудан түрінде берілетін кеңістіктік дерек қалай аталады?","o":["Мәтіндік","Растрлық","Кестелік","Векторлық"],"t":"GIS және карталар","a":3,"e":"Вектор = нүкте, сызық, аудан (полигон). Растр = пиксельдер торы.","n":128},{"q":"БҰҰ қабылдаған Тұрақты даму мақсаттарының саны нешеу және олар қай жылға дейін белгіленген?","o":["12 мақсат, 2050 жылға дейін","21 мақсат, 2040 жылға дейін","8 мақсат, 2015 жылға дейін","17 мақсат, 2030 жылға дейін"],"t":"Тұрақты даму","a":3,"e":"17 мақсат, 2030 жылға дейін. 8 мақсат, 2015 жылға дейін — одан бұрынғы Мыңжылдық даму мақсаттары.","n":129},{"q":"Ауыл экономикасын әртараптандыруға қай бағыт сай келеді?","o":["Мал басын көбейтіп, шикізат сатуды кеңейту","Өңдеу өндірісі мен ауылдық туризмді дамыту","Бір дақылға мамандануды тереңдету","Астық егілетін жер көлемін екі есе ұлғайту"],"t":"Ауыл мен өңірлер","a":1,"e":"Әртараптандыру — жаңа қызмет түрлерін қосу: өңдеу мен ауылдық туризм. Мал, астық немесе бір дақылды көбейту — сол бір саланы ұлғайту ғана.","n":130},{"q":"Ірі зауыт төңірегінде жабдықтаушылар мен қызмет көрсетушілер тізбегі құрылып, бүкіл өңірдің дамуы жеделдеді. Бұл құбылыс қалай аталады?","o":["Инерциялық даму","Мультипликатор әсері","Агломерациялық кептеліс","Маятниктік көші-қон"],"t":"Теориялар мен ғалымдар","a":1,"e":"Мультипликатор әсері: бір жоба басқа бизнестерді тізбектей тудырып, бүкіл өңірді дамытады.","n":131},{"q":"«Экономиканы әртараптандыру» стратегиялық мақсатынан туындайтын міндет қайсы?","o":["Мұнай өндірудің көлемін сақтап қалу","Елді мекендердің атауын реттеу","Кадастрлық есепті қағазға көшіру","Өңдеу өнеркәсібінің үлесін арттыру"],"t":"Жоспарлау негіздері","a":3,"e":"Әртараптандыру — шикізаттан басқа салаларды өсіру, сондықтан міндет — өңдеу өнеркәсібінің үлесін арттыру.","n":132},{"q":"Индикативтік жоспарлаудың директивалық жоспарлаудан түбегейлі айырмасы неде?","o":["Көрсеткіштері міндетті тапсырма ретінде беріледі","Көрсеткіштері міндеттемейді, бағдар береді","Мақсаттары бір жылдық мерзімге ғана қойылады","Көрсеткіштері табиғи өлшем бірлігімен беріледі"],"t":"Жоспарлау негіздері","a":1,"e":"Индикативтік — бағдар береді, міндеттемейді. Директивалық — орындауға міндетті тапсырма.","n":133},{"q":"Жаңа мектептің орнын тұрғындардың жаяу жету уақыты бойынша негіздеу керек. Қай талдау ең дәл нәтиже береді?","o":["Көше желісі бойынша қолжетімділікті талдау","Мектеп айналасына түзу радиуспен буфер салу","Аудандар бойынша халық санын рейтингтеу","Жер бедерінің еңісін түстермен жіктеу"],"t":"GIS және карталар","a":0,"e":"Адам көшемен жүреді, түзу сызықпен емес. Сондықтан көше желісі бойынша талдау радиустық буферден дәлірек.","n":134},{"q":"Жоспарды әзірлеу кезінде, іске асырудан бұрын жүргізілетін бағалау қайсы?","o":["Қорытынды бағалау","Ағымдағы бағалау","Алдын ала бағалау","Аралық бағалау"],"t":"Мониторинг және индикатор","a":2,"e":"Іске асырудан бұрын — алдын ала (ex-ante) бағалау. Барысында — аралық немесе ағымдағы, соңында — қорытынды (ex-post).","n":135},{"q":"Жобаға 600 млн теңге салынды, таза ақша ағыны жыл сайын 150 млн теңге. Жай өтелу мерзімі қанша?","o":["4 жыл","3 жыл","5 жыл","6 жыл"],"t":"Есептер","a":0,"e":"Жай өтелу мерзімі = инвестиция ÷ жылдық ақша ағыны = 600 ÷ 150 = 4 жыл.","n":136},{"q":"Өсу полюстері теориясының негізгі идеясы қандай?","o":["Даму табиғи ресурс көлеміне қарай бөлінеді","Даму кеңістікте біркелкі әрі қатар тарайды","Даму ауылдық аумақтан қалаға қарай өрбиді","Даму белгілі бір нүктелерге шоғырланып жүреді"],"t":"Теориялар мен ғалымдар","a":3,"e":"Перрудың идеясы: даму барлық жерде бірдей болмайды, ол белгілі нүктелерге (полюстерге) шоғырланады.","n":137},{"q":"Өңірлердің әлеуметтік-экономикалық даму деңгейіндегі елеулі айырмашылық қалай аталады?","o":["Аумақтық тұтастық","Аумақтық сабақтастық","Өңірлік теңсіздік","Өңірлік мамандану"],"t":"Ауыл мен өңірлер","a":2,"e":"Өңірлердің даму деңгейіндегі үлкен айырмашылық — өңірлік теңсіздік. Мамандану — қай салада жұмыс істейтіні.","n":138},{"q":"Қала мен ауылдың өзара тәуелділігінде ауыл қалаға не береді?","o":["Жоғары технология мен ғылыми әзірлемені","Мамандандырылған медициналық қызметті","Азық-түлік, шикізат және еңбек ресурсын","Қаржы, сақтандыру және биржа қызметін"],"t":"Ауыл мен өңірлер","a":2,"e":"Ауыл → қала: азық-түлік, шикізат, жұмыс күші. Қала → ауыл: технология, медицина, қаржы қызметі.","n":139},{"q":"Елді мекеннің ұзақ мерзімді кеңістіктік дамуын айқындайтын негізгі құжат қайсы?","o":["Кадастрлық жоспар","Бас жоспар","Бас схема","Құрылыс салу жобасы"],"t":"Жоспарлау негіздері","a":1,"e":"Бас жоспар — елді мекеннің (қала, ауыл) ұзақ мерзімді даму құжаты. Бас схема — бүкіл елге арналған.","n":140},{"q":"Нәтиже мен оған жұмсалған ресурстың арақатынасын қай өлшем бағалайды?","o":["Тиімділік","Орнықтылық","Орындылық","Нәтижелілік"],"t":"Мониторинг және индикатор","a":0,"e":"Тиімділік = нәтиже ÷ ресурс (шығын). Нәтижелілік — мақсатқа жеттік пе, шығынға қарамайды.","n":141},{"q":"Жоспарлау шешімін әзірлеуге халықты, кәсіпкерлерді және сарапшыларды тарту қай қағидаға жатады?","o":["Ұзақ мерзімділік","Қоғамдық қатысу","Сабақтастық","Ғылыми негізділік"],"t":"Жоспарлау негіздері","a":1,"e":"Халықты, бизнесті, сарапшыны тарту — қоғамдық қатысу қағидасы.","n":142},{"q":"Мақсаттар ағашында бір деңгейдегі екі мақсат бір-біріне қайшы келді. Қай талап бұзылды?","o":["Бас мақсаттың біреу ғана болуы","Төменгі мақсаттың жоғарғыдан туындауы","Мақсаттың мерзіммен шектелуі","Деңгей ішіндегі өзара сәйкестік"],"t":"Жоспарлау негіздері","a":3,"e":"Бір деңгейдегі мақсаттар бірін-бірі толықтыруы керек. Қайшы келсе, деңгей ішіндегі өзара сәйкестік бұзылады. Жоғары мен төмен арасы — басқа талап.","n":143},{"q":"Аумақтар мен әлеуметтік топтардың технологияға әркелкі қолжетімділігі қалай аталады?","o":["Цифрлық қауіпсіздік","Цифрлық трансформация","Цифрлық теңсіздік","Цифрлық сауаттылық"],"t":"Цифрлық технология","a":2,"e":"Технологияға біреудің қолы жетіп, біреудің жетпеуі — цифрлық теңсіздік. Сауаттылық — қолдана білу дағдысы.","n":144},{"q":"«Өсу полюсі» ұғымын ғылымға енгізген француз экономисі кім?","o":["Джон Фридман","Гуннар Мюрдаль","Пол Кругман","Франсуа Перру"],"t":"Теориялар мен ғалымдар","a":3,"e":"Франсуа Перру — өсу полюсі. Фридман — орталық–шеткері аймақ, Мюрдаль — кумулятивтік себептілік, Кругман — жаңа экономикалық география.","n":145},{"q":"Мемлекеттік-жекешелік әріптестіктің (МЖӘ) негізгі артықшылығы неде?","o":["Тәуекелдің мемлекет пен бизнес арасында бөлінуі","Нысанның бірден жеке меншікке берілуі","Жеке инвестордың міндеттемеден босатылуы","Жоба шығынының бюджет есебінен өтелуі"],"t":"Экономика және инвестиция","a":0,"e":"МЖӘ-нің мәні — мемлекет пен бизнес тәуекелді, жауапкершілікті, ресурсты бөліседі. Инвестор міндеттемеден босатылмайды.","n":146},{"q":"Даму басымдықтарын айқындау қажеттілігі ең алдымен неден туындайды?","o":["Аумақ халқы санының тұрақты болуынан","Статистикалық деректердің көп болуынан","Стратегия құжатының көлемді болуынан","Аумақ ресурстарының шектеулі болуынан"],"t":"Жоспарлау негіздері","a":3,"e":"Ресурс шектеулі, бәрін бірден істеу мүмкін емес. Сондықтан ең маңыздысын — басымдықты — таңдау керек.","n":147},{"q":"Мониторинг ауытқуды анықтады, бірақ жоспарға ешқандай түзету енгізілмеді. Циклдің қай тетігі жұмыс істемеді?","o":["Сценарий құру","Деректерді жинау","Мақсат қою","Кері байланыс"],"t":"Мониторинг және индикатор","a":3,"e":"Мониторинг нәтижесі жоспарға қайтып, оны өзгертуі керек. Бұл — кері байланыс. Дерек жиналған, бірақ қайтпаған.","n":148},{"q":"Облыс өнеркәсіп аймағын жоспарлағанда оның жұмыспен қамтуға, көлік жүйесіне және экологияға әсерін бірге қарастырды. Мұнда ең алдымен қай қағида сақталды?","o":["Сабақтастық","Кешенділік","Икемділік","Қоғамдық қатысу"],"t":"Жоспарлау негіздері","a":1,"e":"Жұмыс, көлік, экология — бәрі бірге қаралды, бұл — кешенділік. Сабақтастық — құжаттар арасындағы байланыс.","n":149},{"q":"Шетелдік өңірлік жоспарлау тәжірибесін пайдаланудың дұрыс жолы қайсы?","o":["Экономикасы ең ірі елдің бағдарламасын негізге алып көшіру","Табысты елдің заңнамасын аударып, сол қалпында енгізу","Мәдени ортасы ұқсас елдің үлгісін өзгеріссіз қабылдау","Отандық институт пен экономикаға қарай сын тұрғысынан бейімдеу"],"t":"Ауыл мен өңірлер","a":3,"e":"Шетел тәжірибесін сол қалпында көшіруге болмайды: сын тұрғысынан қарап, өз жағдайымызға бейімдейміз.","n":150}];
+const L = ["A","B","C","D"], LC = ["#2f7cf6","#ff7a45","#8a5cf6","#13a8a0","#e0475c"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const MKEY = "zhospar-mistakes", DKEY = "zhospar-done", EKEY = "zhospar-exams", SKEY = "zhospar-stars", XKEY = "zhospar-xp", SOUNDKEY = "zhospar-sound";
+let mistakes = new Set(store.get(MKEY, []));
+let starsBest = store.get(SKEY, {});
+let xp = store.get(XKEY, 0);
+let sound = store.get(SOUNDKEY, false);
+QUESTIONS.forEach((q, i) => q.id = i);
+let done = new Set(store.get(DKEY, [])), exams = store.get(EKEY, []);
+
+const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="${on ? "#ffc531" : "rgba(0,0,0,.22)"}" stroke="${on ? "#e0a100" : "none"}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const starsOf = pct => pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+const rankTitle = pct => pct >= 90 ? "Бас стратег" : pct >= 70 ? "Қала жоспарлаушы" : pct >= 50 ? "Маман" : "Тәжірибеден өтуші";
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const byT = t => () => QUESTIONS.filter(q => q.t === t);
+const LEVELS = [
+  { key:"Жоспарлау негіздері", short:"Ж", name:"Жоспарлау негіздері", c:"#2f7cf6" },
+  { key:"Талдау әдістері", short:"Т", name:"Талдау әдістері", c:"#13a8a0" },
+  { key:"Теориялар мен ғалымдар", short:"Ғ", name:"Теориялар мен ғалымдар", c:"#8a5cf6" },
+  { key:"Тұрақты даму", short:"ТД", name:"Тұрақты даму", c:"#2b9a4c" },
+  { key:"Қала және урбандалу", short:"Қ", name:"Қала және урбандалу", c:"#ff7a45" },
+  { key:"Ауыл мен өңірлер", short:"А", name:"Ауыл мен өңірлер", c:"#e0475c" },
+  { key:"GIS және карталар", short:"GIS", name:"GIS және карталар", c:"#2f7cf6" },
+  { key:"Цифрлық технология", short:"IT", name:"Цифрлық технология", c:"#13a8a0" },
+  { key:"Экономика және инвестиция", short:"₸", name:"Экономика және инвестиция", c:"#8a5cf6" },
+  { key:"Мониторинг және индикатор", short:"М", name:"Мониторинг және индикатор", c:"#ff7a45" },
+  { key:"Есептер", short:"%", name:"Есептер", c:"#e0475c" },
+  { key:"exam", short:"25", name:"Емтихан", sub:"кездейсоқ 25 сұрақ", boss:true, exam:true, pool: () => shuffle(QUESTIONS).slice(0, 25) },
+  { key:"all", short:"150", name:"Марафон", sub:"барлық сұрақ", marathon:true, pool: () => QUESTIONS }
+];
+LEVELS.forEach(l => { if (!l.pool) { l.pool = byT(l.key); l.sub = (l.sub ? l.sub + " · " : "") + l.pool().length + " сұрақ"; } });
+
+function drawMap(){
+  const box = $("map"), W = box.clientWidth;
+  if (!W) return;
+  const cols = W < 520 ? 2 : W < 820 ? 3 : 4, rowH = 180, pad = Math.min(90, W * .18);
+  const pts = LEVELS.map((l, i) => {
+    const r = Math.floor(i / cols), c = i % cols, cc = r % 2 ? cols - 1 - c : c;
+    return { x: pad + cc * (W - 2 * pad) / (cols - 1), y: 70 + r * rowH };
+  });
+  const H = pts[pts.length - 1].y + 120;
+  box.style.height = H + "px";
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const p = pts[i - 1], q = pts[i];
+    if (Math.abs(p.y - q.y) < 1) d += ` C${(p.x + q.x) / 2} ${p.y - 26} ${(p.x + q.x) / 2} ${q.y + 26} ${q.x} ${q.y}`;
+    else { const dir = p.x > W / 2 ? 1 : -1, b = Math.min(pad * .9, 80); d += ` C${p.x + dir * b} ${p.y} ${q.x + dir * b} ${q.y} ${q.x} ${q.y}`; }
+  }
+  const tufts = Array.from({ length: Math.round(W / 70) }, (_, i) => {
+    const x = (i * 137) % W, y = 20 + (i * 89) % (H - 30);
+    return `<path d="M${x} ${y}l4 -12l3 12l4 -9l2 9" fill="none" stroke="var(--grass2)" stroke-width="3" stroke-linecap="round"/>`;
+  }).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${tufts}
+    <path d="${d}" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="34" stroke-linecap="round" transform="translate(0 6)"/>
+    <path d="${d}" fill="none" stroke="var(--sand)" stroke-width="30" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".9"/></svg>` +
+    LEVELS.map((l, i) => {
+      const s = starsBest[l.key];
+      const st = s == null ? 0 : starsOf(s);
+      return `<button class="node ${l.boss ? "boss" : ""} ${l.marathon ? "marathon" : ""}" data-i="${i}" style="left:${pts[i].x}px;top:${pts[i].y}px;--c:${l.c || "#2f7cf6"}" type="button" aria-label="${esc(l.name)}">
+        <span class="disc">${esc(l.short)}</span>
+        <span class="nm">${esc(l.name)}<small>${esc(l.sub || "")}</small></span>
+        <span class="stars">${[0,1,2].map(k => STAR(k < st)).join("")}</span></button>`;
+    }).join("");
+}
+const mapRO = new ResizeObserver(drawMap); mapRO.observe($("map"));
+$("map").addEventListener("click", e => { const n = e.target.closest(".node"); if (n) startLevel(LEVELS[+n.dataset.i]); });
+
+function refreshMeta(){
+  $("mistN").textContent = mistakes.size;
+  $("doneN").textContent = done.size + " / " + QUESTIONS.length;
+  $("doneBar").style.width = done.size / QUESTIONS.length * 100 + "%";
+  $("stats").innerHTML = exams.length ? `<span class="chip">Емтихан: ${exams.length} рет</span><span class="chip">Үздік: ${Math.max(...exams)}%</span><span class="chip">Соңғы: ${exams[exams.length - 1]}%</span>` : `<span class="chip">Емтихан әлі тапсырылған жоқ</span>`;
+  $("boardRows").innerHTML = LEVELS.filter(l => !l.boss && !l.marathon).map(l => {
+    const p = l.pool(), n = p.filter(q => done.has(q.id)).length;
+    return `<div class="trow"><div><span>${esc(l.name)}</span><span>${n} / ${p.length}</span></div><div class="bar"><i style="width:${n / p.length * 100}%"></i></div></div>`;
+  }).join("");
+  $("xpChip").textContent = xp + " XP";
+  $("soundBtn").textContent = "Дыбыс: " + (sound ? "қосулы" : "өшірулі");
+  $("soundBtn").setAttribute("aria-pressed", String(sound));
+}
+refreshMeta();
+$("soundBtn").addEventListener("click", () => { sound = !sound; store.set(SOUNDKEY, sound); refreshMeta(); if (sound) beep(true); });
+
+let actx = null;
+function beep(ok){
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    (ok ? [660, 880] : [220, 170]).forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * .09;
+      o.type = ok ? "triangle" : "sawtooth"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.15, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .16);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + .18);
+    });
+  } catch(e) {}
+}
+
+const views = ["vStart","vQuiz","vResult","vAll"];
+const show = v => { views.forEach(x => $(x).classList.toggle("hidden", x !== v)); window.scrollTo(0, 0); if (v === "vStart") drawMap(); };
+
+const PASS = 50;
+
+/* game */
+let run = [], idx = 0, answers = [], answered = false, level = null, points = 0, streak = 0, maxStreak = 0;
+
+const LEARN = { key:"learn", name:"Жаттығу", pool: () => {
+  const bad = shuffle(QUESTIONS.filter(q => mistakes.has(q.id))), fresh = shuffle(QUESTIONS.filter(q => !done.has(q.id) && !mistakes.has(q.id)));
+  const old = shuffle(QUESTIONS.filter(q => done.has(q.id)));
+  return bad.slice(0, 5).concat(fresh, bad.slice(5), old).slice(0, 15);
+} };
+$("startForm").addEventListener("submit", e => { e.preventDefault(); startLevel(LEARN); });
+$("examBtn").addEventListener("click", () => startLevel(LEVELS.find(l => l.exam)));
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Барлық прогресс, қателер және нәтижелер өшіріледі. Тазалайсың ба?")) return;
+  mistakes = new Set(); done = new Set(); exams = []; starsBest = {}; xp = 0;
+  [[MKEY, []], [DKEY, []], [EKEY, []], [SKEY, {}], [XKEY, 0]].forEach(([k, v]) => store.set(k, v));
+  refreshMeta(); drawMap();
+});
+$("mistBtn").addEventListener("click", () => {
+  const pool = QUESTIONS.filter(q => mistakes.has(q.id));
+  if (!pool.length) { $("nameErr").textContent = "Әзірге қате жоқ — алдымен бір деңгейді ойна."; return; }
+  startLevel({ key:"mistakes", name:"Қателер", pool: () => pool });
+});
+function startLevel(l){ $("nameErr").textContent = ""; begin(l, l.pool()); }
+function begin(l, pool){
+  level = l;
+  const mix = $("shuffle").checked;
+  run = (mix ? shuffle(pool) : pool).map(q => { const order = mix ? shuffle([0,1,2,3]) : [0,1,2,3]; return { q, order, correct: order.indexOf(q.a) }; });
+  idx = 0; answers = []; points = 0; streak = 0; maxStreak = 0;
+  $("hLevel").textContent = l.name;
+  $("tiles").innerHTML = run.length > 40 ? "" : run.map(() => "<i></i>").join("");
+  show("vQuiz"); render();
+}
+function hud(){
+  $("hCount").textContent = `${Math.min(idx + 1, run.length)} / ${run.length}`;
+  $("hScore").textContent = points + " ұпай";
+  $("hStreak").textContent = "Серия " + streak + (streak >= 3 ? " — отта!" : "");
+  $("hStreak").classList.toggle("hot", streak >= 3);
+  $("runBar").style.width = answers.length / run.length * 100 + "%";
+  const tiles = $("tiles").children;
+  for (let i = 0; i < tiles.length; i++) {
+    const a = answers[i];
+    tiles[i].className = a ? (a.ok ? "ok" : "no") : (i === idx ? "now" : "");
+  }
+}
+function render(){
+  const r = run[idx]; answered = false;
+  $("qTag").textContent = "№" + r.q.n + " · " + r.q.t;
+  $("qText").textContent = r.q.q;
+  $("qExplain").innerHTML = "";
+  $("qNext").disabled = true;
+  $("qNext").textContent = idx === run.length - 1 ? "Нәтиже ▶" : "Келесі ▶";
+  $("qOpts").innerHTML = r.order.map((oi, k) => `<button class="opt" data-k="${k}" type="button" style="--c:${LC[k]}"><span class="k">${L[k]}</span><span>${esc(r.q.o[oi])}</span></button>`).join("");
+  $("qcard").classList.remove("pop", "shake");
+  hud(); window.scrollTo(0, 0);
+}
+$("qOpts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) pick(+b.dataset.k); });
+
+function pick(k){
+  if (answered) return; answered = true;
+  const r = run[idx], ok = k === r.correct;
+  $("qOpts").querySelectorAll(".opt").forEach((b, i) => {
+    b.disabled = true;
+    if (i === r.correct) b.classList.add("right"); else if (i === k) b.classList.add("wrong"); else b.classList.add("dim");
+  });
+  let gain = 0;
+  if (ok) { streak++; maxStreak = Math.max(maxStreak, streak); gain = 100 + Math.min(streak - 1, 5) * 20; points += gain; }
+  else streak = 0;
+  const card = $("qcard");
+  card.classList.remove("pop", "shake"); void card.offsetWidth; card.classList.add(ok ? "pop" : "shake");
+  if (ok) { const f = document.createElement("span"); f.className = "float"; f.textContent = "+" + gain; card.appendChild(f); setTimeout(() => f.remove(), 950); }
+  beep(ok);
+  $("qExplain").innerHTML = `<div class="explain ${ok ? "" : "no"}"><h3>${ok ? (streak >= 3 ? "Керемет, серия " + streak + "!" : "Дұрыс!") : "Қате!"}</h3>${ok ? "" : `<p class="ans">Дұрыс жауап: ${L[r.correct]}) ${esc(r.q.o[r.q.a])}</p>`}<p>${esc(r.q.e)}</p></div>`;
+  answers.push({ r, k, ok });
+  if (ok) { mistakes.delete(r.q.id); done.add(r.q.id); } else { mistakes.add(r.q.id); done.delete(r.q.id); }
+  store.set(MKEY, [...mistakes]); store.set(DKEY, [...done]);
+  hud();
+  $("qNext").disabled = false; $("qNext").focus({ preventScroll: true });
+  const ex = $("qExplain").firstElementChild, nav = innerWidth <= 640 ? 90 : 20, over = ex.getBoundingClientRect().bottom - (innerHeight - nav);
+  if (over > 0) window.scrollBy({ top: over, behavior: "smooth" });
+}
+$("qNext").addEventListener("click", () => { if (!answered) return; if (idx < run.length - 1) { idx++; render(); } else finish(false); });
+$("qQuit").addEventListener("click", () => { if (answers.length) finish(true); else { refreshMeta(); show("vStart"); } });
+
+function finish(early){
+  const total = answers.length, right = answers.filter(a => a.ok).length;
+  const pct = total ? Math.round(right / total * 100) : 0;
+  const st = early ? 0 : starsOf(pct);
+  xp += points; store.set(XKEY, xp);
+  if (!early && level.key !== "mistakes" && level.key !== "learn") { starsBest[level.key] = Math.max(starsBest[level.key] ?? -1, pct); store.set(SKEY, starsBest); }
+  $("bigStars").innerHTML = [0,1,2].map(i => STAR(i < st)).join("");
+  $("resTitle").textContent = early ? "Ойын тоқтатылды" : pct >= 90 ? "Керемет жеңіс!" : pct >= 70 ? "Жарайсың, өттің!" : pct >= PASS ? "Өттің! Тағы жаттық" : "Бұл жолы өтпедің";
+  $("resRank").textContent = "Атағың: " + rankTitle(pct);
+  $("rPct").textContent = pct + "%";
+  if (level.exam && !early) { exams.push(pct); store.set(EKEY, exams); }
+  $("rPts").textContent = points;
+  $("rStreak").textContent = maxStreak;
+  const base = `${right} / ${total} сұраққа дұрыс жауап бердің.`;
+  $("resSub").textContent = base;
+  const wrong = answers.filter(a => !a.ok);
+  $("resRetry").disabled = !wrong.length;
+  $("resRetry").onclick = () => begin({ key:"mistakes", name:"Қателер" }, wrong.map(a => a.r.q));
+  $("mHead").textContent = wrong.length ? `Қателер мен түсіндірмелер (${wrong.length})` : "Бірде-бір қате жоқ!";
+  $("mList").innerHTML = wrong.map(a => `<div class="mitem"><span class="qtag">${esc(a.r.q.t)}</span>
+    <div class="q">${esc(a.r.q.q)}</div>
+    <div class="y">✗ Сенің жауабың: ${esc(a.r.q.o[a.r.order[a.k]])}</div>
+    <div class="c">✓ Дұрыс жауап: ${esc(a.r.q.o[a.r.q.a])}</div>
+    <div class="ex"><b>Неге?</b> ${esc(a.r.q.e)}</div></div>`).join("");
+  refreshMeta(); show("vResult");
+  if (!early && pct >= PASS) confetti();
+}
+$("resHome").addEventListener("click", () => show("vStart"));
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = $("confetti"), ctx = cv.getContext("2d");
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const cols = ["#ffc531","#2f7cf6","#ff7a45","#2bb24c","#e0475c","#13a8a0"];
+  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6, s: 5 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let t = 0;
+  const step = () => {
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (++t < 220) requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+  };
+  step();
+}
+
+$("showAll").addEventListener("click", () => {
+  $("allList").innerHTML = QUESTIONS.map((q, i) => `<div class="all-item"><span class="qtag">№${i + 1} · ${esc(q.t)}</span>
+    <div style="font-weight:800;margin-bottom:6px">${esc(q.q)}</div>
+    ${q.o.map((o, j) => `<div class="o ${j === q.a ? "c" : ""}">${L[j]}) ${esc(o)}${j === q.a ? " ✓" : ""}</div>`).join("")}
+    <div class="muted" style="margin-top:6px;font-size:14px"><b>Түсіндірме:</b> ${esc(q.e)}</div></div>`).join("");
+  show("vAll");
+});
+$("allBack").addEventListener("click", () => show("vStart"));
+
+document.addEventListener("keydown", e => {
+  if ($("vQuiz").classList.contains("hidden")) return;
+  if (e.key === "Enter" && answered) { e.preventDefault(); $("qNext").click(); return; }
+  if (e.key.length !== 1 || answered) return;
+  let k = "1234".indexOf(e.key); if (k < 0) k = "abcd".indexOf(e.key.toLowerCase());
+  if (k >= 0 && k < run[idx].order.length) pick(k);
+});
+}
+</script>
+</body>
+</html>
